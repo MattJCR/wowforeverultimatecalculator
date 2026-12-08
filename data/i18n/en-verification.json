@@ -1,12 +1,12 @@
 {
-  "build": "1.60.1.70959",
+  "build": "1.60.1.71309",
   "tablesBuild": "1.60.1.70888",
   "ranks": {
     "total": 1740,
-    "templated": 1723,
+    "templated": 1722,
     "named": 1740,
     "filledByOfficial": 189,
-    "own": 5
+    "own": 6
   },
   "nameDifferences": [
     "talento Golpes temerarios (nodo 113636): referencia «Raging Blows», oficial «Reckless Swings»",
@@ -18,29 +18,31 @@
     "talento Emboscada mejorada (nodo 105749): referencia «Dirty Tricks», oficial «Improved Ambush»",
     "talento Jugarretas (nodo 105757): referencia «Improved Ambush», oficial «Dirty Tricks»",
     "talento Elusión (nodo 105753): referencia «Ghostly Strike», oficial «Elusiveness»",
-    "talento Golpe fantasmal (nodo 105754): referencia «Elusiveness», oficial «Ghostly Strike»"
+    "talento Golpe fantasmal (nodo 105754): referencia «Elusiveness», oficial «Ghostly Strike»",
+    "talento Estado onírico (nodo 104936): referencia «Moonfury», oficial «Dreamstate»"
   ],
   "pending": [],
   "ownMismatches": [],
   "talents": {
     "checked": 494,
-    "official": 64,
-    "reference": 1294,
-    "own": 14
+    "official": 86,
+    "reference": 1250,
+    "own": 33
   },
   "unassigned": {
-    "entries": 104,
-    "entriesNamed": 92,
+    "entries": 107,
+    "entriesNamed": 95,
     "nodes": 62,
     "nodesNamed": 58
   },
   "items": {
-    "total": 13141,
+    "total": 13145,
     "filled": 4394,
     "own": 12,
     "stillMissing": [
       862,
       9484,
+      11603,
       12059,
       12532,
       12547,
@@ -75,6 +77,7 @@
       18425,
       18466,
       18469,
+      18673,
       18674,
       18676,
       18677,
@@ -120,6 +123,7 @@
       22401,
       22472,
       217727,
+      219326,
       219343,
       226815,
       226816,
@@ -217,7 +221,7 @@
     "qualityMismatch": []
   },
   "effectSpells": {
-    "total": 2028,
-    "filled": 1950
+    "total": 2029,
+    "filled": 1951
   }
 }

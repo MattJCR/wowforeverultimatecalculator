@@ -5,7 +5,7 @@ import { ClassTalents } from "@wfuc/schema";
 import { describe, expect, it } from "vitest";
 import { addPoint, canAdd, canRemove, decodeBuild, decodeBuildReport, encodeBuild, indexClass, removePoint, requiredLevel, totalPoints, validateBuild, type Build, type ClassIndex } from "../src/index.js";
 
-const dataDir = resolve(dirname(fileURLToPath(import.meta.url)), "../../../data/forever/1.60.1.70959/classes");
+const dataDir = resolve(dirname(fileURLToPath(import.meta.url)), "../../../data/forever/1.60.1.71309/classes");
 const load = (file: string): ClassIndex => indexClass(ClassTalents.parse(JSON.parse(readFileSync(join(dataDir, `${file}.json`), "utf8"))));
 const mage = load("mage");
 const hunter = load("hunter");
@@ -151,16 +151,26 @@ describe("reglas de talentos (Mago, datos reales del cliente)", () => {
 });
 
 describe("nodos no activos", () => {
+  // 7/12 (71309): el cliente retira los nodos fuera de la rejilla del Cazador (Reflejos de relámpago, Aguijón de serpiente mejorado), así que ninguna clase tiene hoy
+  // nodos no activos; la regla se sigue cubriendo con un nodo sintético (copia de un talento del Cazador marcado como fuera de la rejilla)
+  const withInactive = (() => {
+    const data = JSON.parse(readFileSync(join(dataDir, "hunter.json"), "utf8"));
+    const base = data.specs[0].talents[0];
+    data.inactiveTalents = [{ ...base, nodeId: 999001, selectable: false, inactiveReason: "off-grid", nearestSpecIndex: null, raw: { posX: 102800, posY: 39300 } }, { ...base, nodeId: 999002, selectable: false, inactiveReason: "off-grid", nearestSpecIndex: 1, raw: { posX: 6820, posY: 39300 } }];
+    return indexClass(ClassTalents.parse(data));
+  })();
+
   it("no son seleccionables ni se pueden quitar", () => {
-    expect(hunter.data.inactiveTalents.length).toBe(2);
-    for (const t of hunter.data.inactiveTalents) {
-      expect(canAdd(hunter, {}, t.nodeId)).toMatchObject({ ok: false, reason: "inactive" });
-      expect(canRemove(hunter, {}, t.nodeId)).toMatchObject({ ok: false, reason: "inactive" });
+    expect(hunter.data.inactiveTalents.length).toBe(0);
+    expect(withInactive.data.inactiveTalents.length).toBe(2);
+    for (const t of withInactive.data.inactiveTalents) {
+      expect(canAdd(withInactive, {}, t.nodeId)).toMatchObject({ ok: false, reason: "inactive" });
+      expect(canRemove(withInactive, {}, t.nodeId)).toMatchObject({ ok: false, reason: "inactive" });
     }
   });
 
   it("un build que los incluya es invalido", () => {
-    const id = hunter.data.inactiveTalents[0]!.nodeId;
-    expect(validateBuild(hunter, { [id]: 1 }).ok).toBe(false);
+    const id = withInactive.data.inactiveTalents[0]!.nodeId;
+    expect(validateBuild(withInactive, { [id]: 1 }).ok).toBe(false);
   });
 });

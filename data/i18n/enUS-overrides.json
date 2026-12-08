@@ -7,7 +7,9 @@
     "15286": "Afflicts your target with Shadow energy that causes all party members to be healed for 10% of any Shadow spell damage you deal for 30 sec. You receive 100% more healing from this effect.",
     "23686": "Chance to strike your melee target with lightning for 250 Nature damage. Damage to aquatic enemies is 2 times greater.",
     "23688": "3% chance on successful spellcast to increase your Spirit by 150 for 15 sec.",
+    "23863": "3% chance on melee attack to restore 18 Energy.",
     "24658": "Increases your spell damage by up to 240 and your healing by up to 408 for 20 sec. Every time you cast a spell, the bonus is reduced by 17 spell damage and 34 healing.",
+    "24858": "Shapeshift into Moonkin Form, increasing Arcane and Nature damage done by 10%, Omen of Clarity's chance to trigger by 100%, Armor contribution from items by 360%, and all party or raid members within 45 yards have their Critical Strike chance increased by 3%. Also protects the caster from Polymorph effects and prevents the use of healing spells.\r\n\r\nThe act of shapeshifting frees the caster of Polymorph and Movement Impairing effects.",
     "443632": "Increases your effective stealth level by 1.",
     "1229513": "Increases Intellect by 25.",
     "1229519": "Increases the chance to get a critical strike with all spells and attacks by 2%.",
@@ -18,6 +20,9 @@
     "1230172": "Increases Strength by 34.",
     "1230587": "Restores 29 mana every 5 sec.",
     "1230653": "Increases armor by 308, all attributes by 13 and all resistances by 22.",
+    "1300180": "You enter Stealth to sneak around, but your movement speed is reduced by 50%. Can only be used out of combat. Lasts 20 sec.",
+    "1301006": "Increases the range of your Rebirth spell by 15 yards and reduces its Mana cost by 50%.",
+    "1301488": "Reduces the cooldown of Arcane Power by 60 sec, causes Combustion to last until you have scored 4 critical strikes and increases your chance to trigger Fingers of Frost by 5%.",
     "1330855": "Has a 15% chance to smite your target for 112 Holy damage when you cast a harmful spell or make an attack. Damage is tripled against Undead.",
     "1330858": "Has a chance when you hit with a melee attack to lash the target for 140 Shadow damage.",
     "1330916": "Reduces the enemy target's attack power by 60 for 30 sec.",
@@ -32,15 +37,64 @@
     "9000003": "Natural Talent"
   },
   "talents": {
+    "104712": [
+      "Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by 5% and reduces their Mana cost by 50%."
+    ],
     "104718": [
       "Gives you a 10% chance to enter a Clearcasting state after casting any Nature, Fire or Frost damage spell. Clearcasting reduces the mana cost of your next damage spell by 100%."
     ],
     "104741": [
-      "When you deal damage with a melee attack, you have a chance (based on weapon speed: on average 6 times per minute) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20%. Stacks up to 5 times. Lasts 30 sec.",
-      "When you deal damage with a melee attack, you have a chance (based on weapon speed: on average 7 times per minute) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20%. Stacks up to 5 times. Lasts 30 sec.",
-      "When you deal damage with a melee attack, you have a chance (based on weapon speed: on average 8 times per minute) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20%. Stacks up to 5 times. Lasts 30 sec.",
-      "When you deal damage with a melee attack, you have a chance (based on weapon speed: on average 9 times per minute) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20%. Stacks up to 5 times. Lasts 30 sec.",
-      "When you deal damage with a melee attack, you have a chance (based on weapon speed: on average 10 times per minute) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20%. Stacks up to 5 times. Lasts 30 sec."
+      "Increases your chance to hit with spells by 1%. When you deal damage with a melee attack, you have a chance (based on weapon speed: on average 6 times per minute) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% and to increase its damage by 3%. Stacks up to 5 times. Lasts 30 sec.",
+      "Increases your chance to hit with spells by 3%. When you deal damage with a melee attack, you have a chance (based on weapon speed: on average 7 times per minute) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% and to increase its damage by 6%. Stacks up to 5 times. Lasts 30 sec.",
+      "Increases your chance to hit with spells by 5%. When you deal damage with a melee attack, you have a chance (based on weapon speed: on average 8 times per minute) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% and to increase its damage by 9%. Stacks up to 5 times. Lasts 30 sec.",
+      "Increases your chance to hit with spells by 7%. When you deal damage with a melee attack, you have a chance (based on weapon speed: on average 9 times per minute) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% and to increase its damage by 12%. Stacks up to 5 times. Lasts 30 sec.",
+      "Increases your chance to hit with spells by 9%. When you deal damage with a melee attack, you have a chance (based on weapon speed: on average 10 times per minute) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% and to increase its damage by 15%. Stacks up to 5 times. Lasts 30 sec."
+    ],
+    "104760": [
+      "Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by 5% and reduces their Mana cost by 50%."
+    ],
+    "104796": [
+      "Shapeshift into Moonkin Form, increasing Arcane and Nature damage done by 10%, Omen of Clarity's chance to trigger by 100%, Armor contribution from items by 360%, and all party or raid members within 45 yards have their Critical Strike chance increased by 3%. Also protects the caster from Polymorph effects and prevents the use of healing spells.\r\n\r\nThe act of shapeshifting frees the caster of Polymorph and Movement Impairing effects."
+    ],
+    "104798": [
+      "When you cast Innervate on a target other than yourself, you also gain 100% of its effect.",
+      "When you cast Innervate on a target other than yourself, you also gain 100% of its effect.",
+      "When you cast Innervate on a target other than yourself, you also gain 100% of its effect."
+    ],
+    "104800": [
+      "Increases the critical strike chance of your Wrath spell by 20%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by -0.03 sec. Stores up to 4 charges. Lasts 15 sec.",
+      "Increases the critical strike chance of your Wrath spell by 20%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by -0.03 sec. Stores up to 4 charges. Lasts 15 sec.",
+      "Increases the critical strike chance of your Wrath spell by 20%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by -0.03 sec. Stores up to 4 charges. Lasts 15 sec."
+    ],
+    "104931": [
+      "Increases the damage and critical strike chance of your Moonfire spell by 5% and gives your Starfire spell a 50% chance to not lose casting time when you take damage.",
+      "Increases the damage and critical strike chance of your Moonfire spell by 10% and gives your Starfire spell a 100% chance to not lose casting time when you take damage."
+    ],
+    "104933": [
+      "Your Starfire spell has a 8% chance to stun its target for 3 sec.",
+      "Your Starfire spell has a 15% chance to stun its target for 3 sec."
+    ],
+    "104935": [
+      "Increases the critical strike chance of your Wrath spell by 7%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.17 sec. Stores up to 4 charges. Lasts 15 sec.",
+      "Increases the critical strike chance of your Wrath spell by 13%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.33 sec. Stores up to 4 charges. Lasts 15 sec.",
+      "Increases the critical strike chance of your Wrath spell by 20%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.50 sec. Stores up to 4 charges. Lasts 15 sec."
+    ],
+    "104936": [
+      "When you cast Innervate on a target other than yourself, you also gain 20% of its effect.",
+      "When you cast Innervate on a target other than yourself, you also gain 40% of its effect.",
+      "When you cast Innervate on a target other than yourself, you also gain 60% of its effect.",
+      "When you cast Innervate on a target other than yourself, you also gain 80% of its effect.",
+      "When you cast Innervate on a target other than yourself, you also gain 100% of its effect."
+    ],
+    "104937": [
+      "Shapeshift into Moonkin Form, increasing Arcane and Nature damage done by 10%, Omen of Clarity's chance to trigger by 100%, Armor contribution from items by 360%, and all party or raid members within 45 yards have their Critical Strike chance increased by 3%. Also protects the caster from Polymorph effects and prevents the use of healing spells.\r\n\r\nThe act of shapeshifting frees the caster of Polymorph and Movement Impairing effects."
+    ],
+    "105750": [
+      "Gives your Shank ability a 20% chance to add 2 Combo Points to the target and causes your next Finishing Move to cost 10 less Energy.",
+      "Gives your Shank ability a 40% chance to add 2 Combo Points to the target and causes your next Finishing Move to cost 10 less Energy.",
+      "Gives your Shank ability a 60% chance to add 2 Combo Points to the target and causes your next Finishing Move to cost 10 less Energy.",
+      "Gives your Shank ability a 80% chance to add 2 Combo Points to the target and causes your next Finishing Move to cost 10 less Energy.",
+      "Gives your Shank ability a 100% chance to add 2 Combo Points to the target and causes your next Finishing Move to cost 10 less Energy."
     ],
     "105762": [
       "Shields you, absorbing 431 damage and increasing your Frost damage by 15% for 1 min. While the shield holds, your Frost damage is increased by an additional 5% and your spellcasts will not be interrupted or delayed from taking damage."
@@ -61,7 +115,11 @@
     ]
   },
   "talentNames": {},
-  "entries": {},
+  "entries": {
+    "132887": [
+      "Shapeshift into Moonkin Form, increasing Arcane and Nature damage done by 10%, Omen of Clarity's chance to trigger by 100%, Armor contribution from items by 360%, and all party or raid members within 45 yards have their Critical Strike chance increased by 3%. Also protects the caster from Polymorph effects and prevents the use of healing spells.\r\n\r\nThe act of shapeshifting frees the caster of Polymorph and Movement Impairing effects."
+    ]
+  },
   "items": {
     "251932": "Sharpened Cirrus Fly Stinger",
     "273828": "Spiral Twisted Bark Staff",

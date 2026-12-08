@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { collectStatEffects, effectAt, findAbility, indexClass, ruleAppliesTo, ruleLines, type Build } from "../src/index.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const D = join(root, "data", "forever", "1.60.1.70959");
+const D = join(root, "data", "forever", "1.60.1.71309");
 const json = (f: string) => JSON.parse(readFileSync(join(D, f), "utf8"));
 const paladin = indexClass(ClassTalents.parse(json("classes/paladin.json")));
 const abilities = Abilities.parse(json("abilities/paladin.json"));
@@ -82,8 +82,8 @@ describe("Paladín: cifras directas frente a la referencia (a nivel min(60, nive
       }
     }
     expect(pairs).toBe(77); // 80 hasta el 70685: salen 5 habilidades del libro y entra Juramento de luz
-    expect(ok).toBe(56); // 59 hasta el 70685: las 3 cifras que salen (habilidades retiradas del libro) coincidían
+    expect(ok).toBe(45); // 71309: −11 por los ajustes del 4/12 que la referencia (70753) no trae (Sello de furia −18 % y Choque Sagrado +20 %, que salen en la lista de abajo); 56 hasta el 70959; 59 hasta el 70685: las 3 cifras que salen (habilidades retiradas del libro) coincidían
     // Sello de rectitud (por golpe: valor/87 a valor/25 según la velocidad del arma), Golpe Sagrado (el 25-50 % de arma multiplica también el extra: La referencia muestra la mitad o menos) y la mitad sin aturdir de Sello de orden
-    expect([...bad].sort()).toEqual(["Holy Strike", "Seal of Command", "Seal of Righteousness"]);
+    expect([...bad].sort()).toEqual(["Holy Shock", "Holy Strike", "Seal of Command", "Seal of Fury", "Seal of Righteousness"]); // 71309: Holy Shock (+20 % de sanación) y Seal of Fury (−18 % de daño), ajuste del Paladín del 4/12
   });
 });

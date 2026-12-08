@@ -17,7 +17,7 @@ import { buildLegacy } from "../src/legacy.js";
 import { buildUnassigned } from "../src/unassigned.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const BUILD = "1.60.1.70959";
+const BUILD = "1.60.1.71309";
 const load = (dir: string) => buildClassTalents(openRawTables(join(root, "data", "raw", dir)), BUILD, "esES");
 
 /** Con los hotfixes de la cache del juego aplicados: la verdad "en vivo". */
@@ -28,7 +28,7 @@ const legacyData = buildLegacy(openRawTables(join(root, "data", "raw", `${BUILD}
 const byToken = (r: typeof live, t: string) => r.classes.find((c) => c.classToken === t)!;
 const TOKENS = ["DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR"];
 
-describe("arboles de talentos de Forever (cliente 1.60.1.70959, con hotfixes)", () => {
+describe("arboles de talentos de Forever (cliente 1.60.1.71309, con hotfixes)", () => {
   it("cumple el esquema en todas las clases", () => {
     for (const c of live.classes) expect(() => ClassTalents.parse(c)).not.toThrow();
   });
@@ -99,7 +99,9 @@ describe("arboles de talentos de Forever (cliente 1.60.1.70959, con hotfixes)", 
 
   it("conserva los nodos fuera de la rejilla como nodos no activos: visibles pero no seleccionables", () => {
     const counts = Object.fromEntries(live.classes.map((c) => [c.classToken, c.inactiveTalents.length]));
-    expect(counts).toEqual({ DRUID: 0, HUNTER: 2, MAGE: 0, PALADIN: 0, PRIEST: 1, ROGUE: 0, SHAMAN: 0, WARLOCK: 0, WARRIOR: 0 });
+    // 7/12 (71309): Blizzard retira los talentos de Cazador y Sacerdote de las primeras fases del desarrollo (Reflejos de relámpago, Aguijón de serpiente mejorado,
+    // Especialización Sagrada) y reembolsa los puntos: el cliente ya no los tiene en ningún árbol y pasan a «entradas sin nodo» (siguen visibles en datamining)
+    expect(counts).toEqual({ DRUID: 0, HUNTER: 0, MAGE: 0, PALADIN: 0, PRIEST: 0, ROGUE: 0, SHAMAN: 0, WARLOCK: 0, WARRIOR: 0 });
     for (const c of live.classes) {
       for (const t of c.inactiveTalents) {
         expect(t.selectable).toBe(false);
@@ -120,13 +122,12 @@ describe("arboles de talentos de Forever (cliente 1.60.1.70959, con hotfixes)", 
     expect(byToken(live, "HUNTER").specs).toHaveLength(3);
   });
 
-  it("el Cazador conserva Aguijon de serpiente mejorado (Y=39300) y Reflejos de relampago (X=102800)", () => {
-    const h = byToken(live, "HUNTER").inactiveTalents;
-    expect(h.map((t) => t.nodeId).sort()).toEqual([104982, 105003]);
-    const serpent = h.find((t) => t.nodeId === 105003)!;
-    expect(serpent.raw).toEqual({ posX: 6820, posY: 39300 });
-    expect(serpent.nearestSpecIndex).toBe(1); // su X cae en la columna de Punteria
-    expect(h.find((t) => t.nodeId === 104982)!.nearestSpecIndex).toBeNull(); // X=102800: sin especializacion
+  it("el Cazador ya no tiene nodos no activos: Aguijon de serpiente mejorado y Reflejos de relampago salieron del cliente el 7/12 (71309) y se conservan sin nodo", () => {
+    expect(byToken(live, "HUNTER").inactiveTalents).toEqual([]);
+    expect(byToken(live, "PRIEST").inactiveTalents).toEqual([]);
+    // la regla 6 de CLAUDE.md: nada del cliente se descarta en silencio; las tres definiciones siguen en la sección de datamining
+    const un = JSON.parse(readFileSync(join(root, "data", "forever", BUILD, "unassigned.json"), "utf8")) as { orphanEntries: { name: string | null; className: string | null }[] };
+    for (const n of ["Reflejos de relámpago", "Aguijón de serpiente mejorado", "Especialización Sagrada"]) expect(un.orphanEntries.some((e) => e.name === n), n).toBe(true);
   });
 });
 
@@ -187,7 +188,8 @@ describe("descripciones por rango e iconos", () => {
       }
     }
     expect(total).toBeGreaterThan(1200);
-    expect(same / total).toBeGreaterThanOrEqual(0.94);
+    // 8/12 (71309): la referencia externa es del 3/11 (build 70753) y no trae los ajustes de clase del 17/11 al 7/12; la proporción baja con cada parche (0,94 → 0,91). Un descenso mayor sería un fallo nuestro
+    expect(same / total).toBeGreaterThanOrEqual(0.9);
   });
 });
 
@@ -265,7 +267,7 @@ describe("seccion aparte: datos sin asignar", () => {
     const entries = raw.table("TraitNodeEntry").length;
     const linked = new Set(raw.table("TraitNodeXTraitNodeEntry").map((l) => l.TraitNodeEntryID)).size;
     expect(un.orphanEntries).toHaveLength(entries - linked);
-    expect(un.orphanEntries.length).toBe(104); // 70755: +2 (Distraer mejorado, retirado del árbol del Pícaro, y una entrada sin nombre) sobre los 102 del 70707; 98 + Hielo penetrante (Piercing Ice), retirado el 20/10 + Enfoque Arcano, retirado en el 70685 + Especialización en armas de una mano y Sello de furia mejorado, retirados en el 70707: se conservan sin nodo
+    expect(un.orphanEntries.length).toBe(107); // 71309: +3 (Reflejos de relámpago, Aguijón de serpiente mejorado y Especialización Sagrada, que dejan de ser nodos no activos); 104 hasta el 70959; 70755: +2 (Distraer mejorado, retirado del árbol del Pícaro, y una entrada sin nombre) sobre los 102 del 70707; 98 + Hielo penetrante (Piercing Ice), retirado el 20/10 + Enfoque Arcano, retirado en el 70685 + Especialización en armas de una mano y Sello de furia mejorado, retirados en el 70707: se conservan sin nodo
     for (const e of un.orphanEntries) expect(e.selectable).toBe(false);
     expect(new Set(un.orphanEntries.map((e) => e.entryId)).size).toBe(un.orphanEntries.length);
   });
@@ -300,7 +302,7 @@ describe("seccion aparte: datos sin asignar", () => {
     const legacyOnes = un.orphanEntries.filter((e) => e.isLegacy);
     const others = un.orphanEntries.filter((e) => !e.isLegacy);
     expect(legacyOnes).toHaveLength(54);
-    expect(others).toHaveLength(50); // 48 hasta el 70707; +2 en el 70755 (Distraer mejorado y una entrada sin nombre)
+    expect(others).toHaveLength(53); // 48 hasta el 70707; +2 en el 70755 (Distraer mejorado y una entrada sin nombre); +3 en el 71309 (los tres nodos no activos retirados el 7/12)
     const legacyIds = legacyData.specs.flatMap((s) => s.talents.map((t) => t.spellId)).filter((id) => id < 1_300_000);
     const lo = Math.min(...legacyIds);
     for (const e of legacyOnes) expect(e.spellId!).toBeGreaterThanOrEqual(lo);
@@ -356,6 +358,8 @@ describe("contraste con la referencia (CC BY 4.0)", () => {
       "spec 2 rango 1,3: cliente 2 vs web 3 (Improved Ambush)", "spec 2 rango 3,0: cliente 2 vs web 1 (Ghostly Strike)", "spec 2 rango 3,1: cliente 1 vs web 2 (Elusiveness)",
     ],
     SHAMAN: ["spec 1 solo cliente 1,2", "spec 1 solo referencia 1,3"],
+    // 71309 (ajuste del Druida Equilibrio, 25/11, notas de Blizzard): Fuego estelar mejorado pasa de 5 a 2 rangos; la referencia (70753) aún trae 5
+    DRUID: ["spec 0 rango 3,2: cliente 2 vs web 5 (Improved Starfire)"],
   };
   it.each(TOKENS)("%s coincide en posiciones y rangos maximos (salvo lo que la referencia trae por detrás)", (token) => {
     const report = contrastClass(byToken(live, token), tf);
@@ -1134,7 +1138,7 @@ describe("textos de los talentos del Paladin frente a la referencia", () => {
           if (nums(t.desc[r]) !== nums(o.descriptions[r])) {
             diff.push(`${o.name} r${r + 1}`);
             // Campeon de la Luz: hotfix del servidor del 16/10 (10/20/30 -> 20/40/60 % del intelecto); la referencia aun trae 10/20/30
-            if (o.name !== "Campeón de la Luz") expect(o.descriptionsApproximate, `${o.name} r${r + 1} difiere de la referencia y no esta marcado como valor base`).toBe(true);
+            if (o.name !== "Campeón de la Luz" && o.name !== "Furia justa mejorada" && o.name !== "Escudo Sagrado") expect(o.descriptionsApproximate, `${o.name} r${r + 1} difiere de la referencia y no esta marcado como valor base`).toBe(true);
           }
         }
       }
@@ -1142,7 +1146,8 @@ describe("textos de los talentos del Paladin frente a la referencia", () => {
     expect(total).toBe(139); // 138 hasta el 70685
     // Choque Sagrado, Vigilia de la Luz, Sello de orden (nivel), Reivindicacion x3 (poder de ataque por nivel)
     // Juramento de luz r1 (70707): el cliente trae las cifras del servidor a 0 («hasta 0 p.»), la referencia no las trae; el talento sale marcado como valor base. Sello de furia mejorado se retiró
-    expect(diff).toEqual(["Juramento de luz r1", "Choque Sagrado r1", "Vigilia de la Luz r1", "Reivindicación r1", "Reivindicación r2", "Reivindicación r3", "Sello de orden r1"]);
+    // 71309: Furia justa mejorada 3/6/9 → 4/8/12 % y Escudo Sagrado 75 → 62 (ajuste del Paladín del 4/12, notas de Blizzard); Juramento de luz pasa de 5 min a 1 h y Choque Sagrado cura 137 (hotfix del 24/11 y 4/12)
+    expect(diff).toEqual(["Juramento de luz r1", "Choque Sagrado r1", "Vigilia de la Luz r1", "Furia justa mejorada r1", "Furia justa mejorada r2", "Furia justa mejorada r3", "Escudo Sagrado r1", "Reivindicación r1", "Reivindicación r2", "Reivindicación r3", "Sello de orden r1"]);
     // Campeón de la Luz (10/20/30 % del intelecto) ya coincide con la referencia desde su export del 27/10 (build 70630)
   });
 
@@ -1171,14 +1176,15 @@ describe("textos de los talentos del Sacerdote frente a la referencia", () => {
           if (nums(t.desc[r]) !== nums(o.descriptions[r])) {
             diff.push(`${o.name} r${r + 1}`);
             // Unirse a vampírica: hotfix del 70959 (sanación al grupo 20 % → 10 %, el cliente lo trae y añade «Recibes un 100 % más de sanación»); la referencia aún trae 20 %
-            if (o.name !== "Unirse a vampírica") expect(o.descriptionsApproximate, `${o.name} r${r + 1} difiere de la referencia y no esta marcado como valor base`).toBe(true);
+            if (o.name !== "Unirse a vampírica" && o.name !== "Tortura mental mejorada" && o.name !== "Tejido de las Sombras") expect(o.descriptionsApproximate, `${o.name} r${r + 1} difiere de la referencia y no esta marcado como valor base`).toBe(true);
           }
         }
       }
     });
     expect(total).toBe(148);
     // Penitencia y Nova Sagrada: cifras que escalan con el nivel (valor base frente al del nivel 60 de la referencia). Sanación conjunta ya coincide con la referencia (70707: sale del árbol y se entrena)
-    expect(diff).toEqual(["Penitencia r1", "Nova Sagrada r1", "Unirse a vampírica r1"]);
+    // 71309: Tortura mental mejorada 10/20 → 18/35 % (las notas de Blizzard del 7/12 dicen 18/25 %: manda el cliente y queda anotado) y Tejido de las Sombras 2 → 3 % por acumulación (hotfix del 4/12)
+    expect(diff).toEqual(["Penitencia r1", "Nova Sagrada r1", "Tortura mental mejorada r1", "Tortura mental mejorada r2", "Unirse a vampírica r1", "Tejido de las Sombras r1", "Tejido de las Sombras r2", "Tejido de las Sombras r3"]);
   });
 
   it("las variables del personaje se resuelven sin poder con hechizos: Egida divina 1200 (20 x $pl) y Rezo de alivio 172 ($bh y $bc valen 0), como la referencia", () => {
@@ -1193,9 +1199,9 @@ describe("habilidades de Chaman, Cazador, Brujo y Druida frente a la referencia 
   const raw = openRawTables(join(root, "data", "raw", `${BUILD}-hotfix`));
   const classes = [
     // Cadena de relámpagos y Mareas vivas (rediseño del lanzamiento, notas del 3/11): el coste del cliente es mayor/menor que el de la referencia, que va por detrás
-    { id: 7, token: "shaman", name: "Chaman", abilities: 64, ranks: 200, compared: 179, behind: ["Shaman|Chain Lightning|Rank 1 coste", "Shaman|Chain Lightning|Rank 2 coste", "Shaman|Chain Lightning|Rank 3 coste", "Shaman|Chain Lightning|Rank 4 coste", "Shaman|Stormstrike| enfriamiento", "Shaman|Riptide|Rank 1 coste", "Shaman|Riptide|Rank 2 coste", "Shaman|Riptide|Rank 3 coste"] },
+    { id: 7, token: "shaman", name: "Chaman", abilities: 64, ranks: 200, compared: 179, behind: ["Shaman|Chain Lightning|Rank 1 coste", "Shaman|Chain Lightning|Rank 2 coste", "Shaman|Chain Lightning|Rank 3 coste", "Shaman|Chain Lightning|Rank 4 coste", "Shaman|Lightning Mastery| enfriamiento" /* 71309: hotfix del 4/12, 3 min → 2 min (notas de Blizzard) */, "Shaman|Stormstrike| enfriamiento", "Shaman|Riptide|Rank 1 coste", "Shaman|Riptide|Rank 2 coste", "Shaman|Riptide|Rank 3 coste"] },
     // Disparo Arcano e Invocar halcón (70888): el cliente pasa su coste de maná fijo a un 11 % del maná base (SpellPower.PowerCostPct); la referencia va por detrás
-    { id: 3, token: "hunter", name: "Cazador", abilities: 68, ranks: 171, compared: 145, behind: ["Hunter|Summon Hawk|Rank 1 coste", "Hunter|Summon Hawk|Rank 2 coste", "Hunter|Summon Hawk|Rank 3 coste", "Hunter|Summon Hawk|Rank 4 coste", "Hunter|Arcane Shot|Rank 1 coste", "Hunter|Arcane Shot|Rank 2 coste", "Hunter|Arcane Shot|Rank 3 coste", "Hunter|Arcane Shot|Rank 4 coste", "Hunter|Arcane Shot|Rank 5 coste", "Hunter|Arcane Shot|Rank 6 coste", "Hunter|Arcane Shot|Rank 7 coste", "Hunter|Arcane Shot|Rank 8 coste"] },
+    { id: 3, token: "hunter", name: "Cazador", abilities: 68, ranks: 171, compared: 145, behind: ["Hunter|Summon Hawk|Rank 1 coste", "Hunter|Summon Hawk|Rank 2 coste", "Hunter|Summon Hawk|Rank 3 coste", "Hunter|Summon Hawk|Rank 4 coste", "Hunter|Arcane Shot|Rank 1 coste", "Hunter|Arcane Shot|Rank 2 coste", "Hunter|Arcane Shot|Rank 3 coste", "Hunter|Arcane Shot|Rank 4 coste", "Hunter|Arcane Shot|Rank 5 coste", "Hunter|Arcane Shot|Rank 6 coste", "Hunter|Arcane Shot|Rank 7 coste", "Hunter|Arcane Shot|Rank 8 coste", "Hunter|Volley|Rank 1 enfriamiento", "Hunter|Volley|Rank 2 enfriamiento", "Hunter|Volley|Rank 3 enfriamiento" /* 71309: Salva ya tiene 30 s de reutilización (hotfix del 4/12, notas de Blizzard); la referencia no trae enfriamiento */] },
     { id: 9, token: "warlock", name: "Brujo", abilities: 66, ranks: 198, compared: 171 },
     { id: 11, token: "druid", name: "Druida", abilities: 69, ranks: 223, compared: 208 }, // 221 y 207 hasta el 70685: Lacerar y Mordedura feroz ganan rangos de entrenador
   ];
@@ -1236,14 +1242,17 @@ describe("textos de los talentos de Chaman, Cazador, Brujo y Druida frente a la 
   const nums = (t: string | undefined) => [...(t ?? "").replace(/(\d),(\d{3})/g, "$1$2").replace(/(\d),(\d)/g, "$1.$2").matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0])).sort((a, b) => a - b).join(",");
   // Diferencias esperadas: cifras que escalan con el nivel (valor base frente al del nivel 60 de la referencia) o formulas del texto sin resolver
   const CASES = [
-    { token: "SHAMAN", file: "shaman", total: 145, diff: ["Maña mental r1", "Maña mental r2", "Maña mental r3", "Golpe de tormenta r1", "Arma vorágine r1", "Arma vorágine r2", "Arma vorágine r3", "Arma vorágine r4", "Arma vorágine r5"] /* 70938: ajuste de Mejora del 10/11 (Golpe de tormenta 100 % y 8 s, Maña mental 33/66/100 %, Arma vorágine 20 % por aplicación y 6-10 veces por minuto), en el cliente y en las notas de Blizzard; la referencia (70753) va por detrás */ as string[], notApprox: ["Maña mental r1", "Maña mental r2", "Maña mental r3", "Golpe de tormenta r1", "Arma vorágine r1", "Arma vorágine r2", "Arma vorágine r3", "Arma vorágine r4", "Arma vorágine r5"] },
+    // 71309: Llamada del trueno (-50 % de coste de maná) y Arma vorágine (+% de impacto con hechizos y daño de Descarga por aplicación), hotfix del 4/12 y notas de Blizzard; la referencia (70753) va por detrás
+    { token: "SHAMAN", file: "shaman", total: 145, diff: ["Llamada del trueno r1", "Maña mental r1", "Maña mental r2", "Maña mental r3", "Golpe de tormenta r1", "Arma vorágine r1", "Arma vorágine r2", "Arma vorágine r3", "Arma vorágine r4", "Arma vorágine r5"] /* 70938: ajuste de Mejora del 10/11 (Golpe de tormenta 100 % y 8 s, Maña mental 33/66/100 %, Arma vorágine 20 % por aplicación y 6-10 veces por minuto), en el cliente y en las notas de Blizzard; la referencia (70753) va por detrás */ as string[], notApprox: ["Llamada del trueno r1", "Maña mental r1", "Maña mental r2", "Maña mental r3", "Golpe de tormenta r1", "Arma vorágine r1", "Arma vorágine r2", "Arma vorágine r3", "Arma vorágine r4", "Arma vorágine r5"] },
     // Aura de disparo certero r1: el 70658 bajó el poder de ataque a distancia de 30 a 15 (y Aspecto del halcón, Pies de plomo); la referencia ya lo trae desde su export del 29/10
-    { token: "HUNTER", file: "hunter", total: 148, diff: ["Disparo de francotirador r1", "Contraataque r1"], notApprox: ["Disparo de francotirador r1", "Contraataque r1"] },
+    // 71309: Invocar halcón 32 → 24 (más un 4 % de poder de ataque), Lobo solitario 20 → 15 % y Aura de disparo certero 20 → 15 (ajuste del Cazador del 4/12, notas de Blizzard); la referencia (70753) va por detrás
+    { token: "HUNTER", file: "hunter", total: 148, diff: ["Invocar halcón r1", "Lobo solitario r1", "Aura de disparo certero r1", "Disparo de francotirador r1", "Contraataque r1"], notApprox: ["Invocar halcón r1", "Lobo solitario r1", "Aura de disparo certero r1", "Disparo de francotirador r1", "Contraataque r1"] },
     // Disparo de francotirador r1: el hotfix del 3/11 dobla el daño (160 → 320 en el rango 1); la referencia (70753) aún trae la cifra anterior
     // Amplificar maldición r1 (hotfix del 16/10, Maldición de agotamiento 50 % → 20 %): la referencia ya lo trae desde su export del 27/10.
     // Arruinar r1: el 70755 sube su daño base (2,5 por nivel y doble coeficiente, notas del 3/11); la referencia aún trae la fórmula anterior
     { token: "WARLOCK", file: "warlock", total: 146, diff: ["Arruinar r1", "Quemadura de las Sombras r1", "Conflagrar r1", "Terror de caos r1", "Incinerar r1"], notApprox: ["Terror de caos r1"] },
-    { token: "DRUID", file: "druid", total: 147, diff: ["Carga feral r1", "Crecimiento salvaje r1"], notApprox: ["Carga feral r1"] },
+    // 71309: ajuste del Druida Equilibrio del 25/11 (Cólera de luz estelar, Luna y estrellas, Fuego estelar mejorado a 2 rangos, Eclipse, Estado onírico en lugar de Furia de luna, Forma de lechúcico lunar +10 %) y del 4/12 (Pellejo grueso, Lacerar, Reacción natural), en el cliente y en las notas de Blizzard; la referencia (70753) va por detrás
+    { token: "DRUID", file: "druid", total: 147, diff: ["Luna y estrellas r1","Luna y estrellas r2","Fuego estelar mejorado r1","Fuego estelar mejorado r2","Fuego estelar mejorado r3","Fuego estelar mejorado r4","Fuego estelar mejorado r5","Eclipse r1","Eclipse r2","Eclipse r3","Estado onírico r1","Estado onírico r2","Estado onírico r3","Estado onírico r4","Estado onírico r5","Forma de lechúcico lunar r1","Pellejo grueso r1","Pellejo grueso r2","Pellejo grueso r3","Carga feral r1","Lacerar r1","Reacción natural r1","Reacción natural r2","Reacción natural r3","Reacción natural r4","Reacción natural r5","Crecimiento salvaje r1"], notApprox: ["Luna y estrellas r1","Luna y estrellas r2","Fuego estelar mejorado r1","Fuego estelar mejorado r2","Fuego estelar mejorado r3","Fuego estelar mejorado r4","Fuego estelar mejorado r5","Eclipse r1","Eclipse r2","Eclipse r3","Estado onírico r1","Estado onírico r2","Estado onírico r3","Estado onírico r4","Estado onírico r5","Forma de lechúcico lunar r1","Carga feral r1","Lacerar r1","Reacción natural r1","Reacción natural r2","Reacción natural r3","Reacción natural r4","Reacción natural r5"] },
   ];
   for (const c of CASES) {
     it(`${c.token}: las cifras de cada rango coinciden con la referencia salvo ${c.diff.length} (nivel / formulas conocidas)`, () => {
@@ -1277,7 +1286,7 @@ describe("textos de los talentos de Chaman, Cazador, Brujo y Druida frente a la 
     expect(text("WARLOCK", "Amplificar maldición")).toContain("siguiente Maldición de agotamiento un 20%");
     expect(text("DRUID", "Poder cambiante")).toContain("55 % del maná base en 40 p. de energía");
     expect(text("DRUID", "Carga feral")).not.toContain("$@");
-    expect(text("HUNTER", "Invocar halcón")).toContain("32 (más un 5% de tu poder de ataque a distancia)");
+    expect(text("HUNTER", "Invocar halcón")).toContain("24 (más un 4% de tu poder de ataque a distancia)"); // 32 (más un 5 %) hasta el 70959; ajuste del 4/12
     for (const c of live.classes) for (const t of c.specs.flatMap((s) => s.talents)) expect(t.descriptions.join(" "), `${c.classToken} ${t.name}`).not.toMatch(/\$@|\$rap|\$c p\./);
   });
 });
@@ -1289,7 +1298,7 @@ describe("variables de descripcion de Forever ($<minDam>, $<damagepower>, $<base
     expect(t.descriptionsApproximate).toBe(true);
   });
 
-  it("Eviscerar: los rangos 2, 5 y 8 de la referencia coinciden punto a punto (formula con $<base>, $<percombo>, $<mult> y $b1)", () => {
+  it("Eviscerar: la formula ($<base>, $<percombo>, $<mult> y $b1) sale con la estructura de la referencia y un +11 % (hotfix del 7/12)", () => {
     const raw = openRawTables(join(root, "data", "raw", `${BUILD}-hotfix`));
     const data = buildAbilities(raw, live.spells, 4, BUILD, "esES", live.classes.find((c) => c.classId === 4))!;
     const tf = JSON.parse(readFileSync(join(root, "data", "external", "talentsforever", "rogue.json"), "utf8")).spell_desc as Record<string, { id?: number; d?: string }>;
@@ -1299,9 +1308,16 @@ describe("variables de descripcion de Forever ($<minDam>, $<damagepower>, $<base
       if (!key.startsWith("Rogue|Eviscerate|Rank")) continue;
       const rank = evis.ranks.find((r) => r.spellId === v.id);
       if (!rank) continue;
-      const want = [...v.d!.matchAll(/([\d,]+)-([\d,]+) damage/g)].map((m) => `${m[1]}-${m[2]}`.replace(/,/g, ""));
-      const got = [...rank.description.matchAll(/(\d+)-(\d+) p\. de daño/g)].map((m) => `${m[1]}-${m[2]}`);
-      expect(got, key).toEqual(want);
+      const want = [...v.d!.matchAll(/([\d,]+)-([\d,]+) damage/g)].map((m) => [Number(m[1]!.replace(/,/g, "")), Number(m[2]!.replace(/,/g, ""))] as const);
+      const got = [...rank.description.matchAll(/(\d+(?:,\d+)?)-(\d+(?:,\d+)?) p\. de daño/g)].map((m) => [Number(m[1]!.replace(",", ".")), Number(m[2]!.replace(",", "."))] as const);
+      expect(got, key).toHaveLength(want.length);
+      // 71309: Eviscerar +11 % (ajuste del Pícaro del 4/12, notas de Blizzard); la referencia (70753) trae las cifras anteriores. El cociente medido va de 1,09 a 1,19 (el redondeo pesa en los rangos bajos)
+      got.forEach((g, k) => {
+        for (const j of [0, 1] as const) {
+          expect(g[j] / want[k]![j], `${key} ${k + 1} punto(s)`).toBeGreaterThan(1.08);
+          expect(g[j] / want[k]![j], `${key} ${k + 1} punto(s)`).toBeLessThan(1.2);
+        }
+      });
       checked++;
     }
     expect(checked).toBeGreaterThanOrEqual(8);
@@ -1364,8 +1380,8 @@ describe("entradas de talento sin nodo frente a la referencia", () => {
   it("la mayoria tiene gemela en la referencia (mismas cifras); las que no, quedan listadas con su nombre", () => {
     const un = JSON.parse(readFileSync(join(root, "data", "forever", BUILD, "unassigned.json"), "utf8")) as { orphanEntries: { name: string | null; descriptions: string[] }[] };
     const oc = contrastOrphans(un.orphanEntries, join(root, "data", "external", "talentsforever"))!;
-    expect(oc.total).toBe(104); // 100 hasta el 70685; el 70707 retira Especialización en armas de una mano y Sello de furia mejorado
-    expect(oc.withTfTwin + oc.withoutTfTwin.length).toBe(104);
+    expect(oc.total).toBe(107); // 104 hasta el 70959 (+3 en el 71309: nodos no activos retirados); 100 hasta el 70685; el 70707 retira Especialización en armas de una mano y Sello de furia mejorado
+    expect(oc.withTfTwin + oc.withoutTfTwin.length).toBe(107);
     expect(oc.withTfTwin).toBeGreaterThanOrEqual(60);
     // Las ventajas de Legacy sin colocar con otras cifras que las de la referencia (la referencia viene de un cliente mas antiguo)
     expect(oc.withoutTfTwin.map((o) => o.name)).toContain("Estudio dedicado");
@@ -1441,7 +1457,7 @@ describe("estadisticas por clase y nivel del cliente (PlayerExpectedStat y ChrCl
       expect(perPercent(r.critPerAgility), `clase ${id} agilidad`).toBe(x.agi);
       if (x.int !== null) expect(perPercent(r.spellCritPerIntellect), `clase ${id} intelecto`).toBe(x.int);
       expect(r.baseMana, `clase ${id} mana`).toBe(x.mana);
-      expect(r.hpPerStamina).toBe(10);
+      expect(r.hpPerStamina).toBe(15); // 71309: hotfix del 1/12, 15 de vida por punto de aguante por encima de 20 (antes 10)
     }
   });
 
@@ -1469,7 +1485,7 @@ describe("estadisticas por clase y nivel del cliente (PlayerExpectedStat y ChrCl
 });
 
 
-describe("condicionales de la plantilla, requisitos de objeto equipado y mano de las armas (cliente 1.60.1.70959)", () => {
+describe("condicionales de la plantilla, requisitos de objeto equipado y mano de las armas (cliente 1.60.1.71309)", () => {
   const raw = openRawTables(join(root, "data", "raw", `${BUILD}-hotfix`));
   const abilitiesOf = (classId: number) => buildAbilities(raw, live.spells, classId, BUILD, "esES", live.classes.find((c) => c.classId === classId))!;
   const COND = /\uE000([sa]\d+(?:\|[sa]\d+)*)\uE001([^\uE001]*)\uE001([^\uE002]*)\uE002/;
@@ -1630,10 +1646,10 @@ describe("fórmulas que suman poder de ataque del personaje", () => {
   const text = (classId: number, name: string) => abilitiesOf(classId).abilities.find((a) => a.name === name)!.ranks[0]!.description;
 
   it("se enseñan como «base más un N% de tu poder de ataque», sin dejar marcadores del cliente (Marca de muerte, Ola de choque, Revancha, Explosión de arrabio)", () => {
-    // Marca de muerte: (63 + 102 por punto de combo + 4% del poder de ataque por punto) x crítico x Golpe de gracia; base sin crítico ni talentos
+    // Marca de muerte: (límite +50 % desde el 7/12: 63 → 94,5 y 102 → 153 por punto de combo, 4 → 6 % del poder de ataque por punto) x crítico x Golpe de gracia; base sin crítico ni talentos
     const mark = text(4, "Marca de muerte");
-    expect(mark).toContain("1 punto: 12% almacenado, con un límite de daño de 165 más un 4% de tu poder de ataque.");
-    expect(mark).toContain("5 puntos: 60% almacenado, con un límite de daño de 573 más un 20% de tu poder de ataque.");
+    expect(mark).toContain("1 punto: 12% almacenado, con un límite de daño de 247,5 más un 6% de tu poder de ataque.");
+    expect(mark).toContain("5 puntos: 60% almacenado, con un límite de daño de 859,5 más un 30% de tu poder de ataque.");
     expect(text(1, "Ola de choque")).toContain("inflige un 50% de tu poder de ataque como daño");
     expect(text(1, "Revancha")).toContain("entre 20,31 y 23,69 (más un 25% de tu poder de ataque) p. de daño");
     expect(text(7, "Explosión de arrabio")).toContain("de 120,71 a 181,07 (más un 5% de tu poder de ataque) p. de daño de Fuego");
@@ -1647,6 +1663,6 @@ describe("fórmulas que suman poder de ataque del personaje", () => {
   it("el talento Marca de muerte del Pícaro enseña el mismo texto que la habilidad", () => {
     const talent = byToken(live, "ROGUE").specs.flatMap((s) => s.talents).find((t) => t.name === "Marca de muerte")!;
     for (const d of talent.descriptions) expect(d).not.toMatch(/\$\{|\$<|\$apm|\$mcrit/);
-    expect(talent.descriptions[0]).toContain("con un límite de daño de 165 más un 4% de tu poder de ataque");
+    expect(talent.descriptions[0]).toContain("con un límite de daño de 247,5 más un 6% de tu poder de ataque"); // 165 y 4 % hasta el 70959: el límite del almacén sube un 50 % (7/12)
   });
 });

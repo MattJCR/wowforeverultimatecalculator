@@ -15,7 +15,7 @@ import { activatableTalents, allModifiersFor, applyModifiers, canCrit, collectSt
  * Cada lista de abajo es EXACTA: si cambia (para bien o para mal) la prueba falla y obliga a revisarla.
  */
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const D = join(root, "data", "forever", "1.60.1.70959");
+const D = join(root, "data", "forever", "1.60.1.71309");
 const json = (f: string) => JSON.parse(readFileSync(join(D, f), "utf8"));
 const classes = readdirSync(join(D, "classes")).map((f) => {
   const token = f.replace(".json", "");
@@ -75,11 +75,12 @@ describe("la mejora de un talento se ve en la descripción de la habilidad (las 
 
   it("Venenos inmundos (+20 % de daño de venenos): el daño vive en el hechizo que aplica el veneno, no en la habilidad", () => {
     const inst = textOf(rogue, "Venenos inmundos", "Veneno instantáneo");
-    expect(inst.base).toContain("88 p. de daño");
-    expect(inst.mod).toContain("106 p. de daño");
+    // 71309: Veneno instantáneo +20 % (ajuste del Pícaro del 4/12): 88 → 106 el último rango; con Venenos inmundos 106 → 127
+    expect(inst.base).toContain("106 p. de daño");
+    expect(inst.mod).toContain("127 p. de daño");
     const mortal = textOf(rogue, "Venenos inmundos", "Veneno mortal");
-    expect(mortal.base).toContain("92 p. de daño");
-    expect(mortal.mod).toContain("110 p. de daño");
+    expect(mortal.base).toContain("124 p. de daño"); // 92 hasta el 70959: Veneno mortal +35 % (ajuste del Pícaro del 4/12)
+    expect(mortal.mod).toContain("149 p. de daño"); // 124 × 1,2 = 148,8
     // cada veneno cruza su propia máscara: el directo (op 0) llega al instantáneo y el periódico (op 22) al mortal, ambos con +20 %
     const ratio = (name: string) =>
       applyModifiers(rankAtLevel(findAbility(rogue.abilities, name)!, 60)!, 60, spellModifiersOf(rogue.cls, only(rogue.cls, "Venenos inmundos"))).effects.map((e) => Math.round((e.final.average / e.base.average) * 100));
@@ -92,9 +93,10 @@ describe("la mejora de un talento se ve en la descripción de la habilidad (las 
     // Oportunidad: 5 rangos de 4 a 20 % desde el 70755 (antes 2 rangos, 5 y 10 %)
     expect(textOf(rogue, "Oportunidad", "Puñalada").mod).toContain("180% de daño de arma más 180");
     const mutilar = textOf(rogue, "Oportunidad", "Mutilar");
-    expect(mutilar.base).toContain("90% de daño de arma más 79,2 p.");
-    // 79,2 x 1,2 = 95,04 (el 20 % no se aplica al porcentaje y al daño plano a la vez)
-    expect(mutilar.mod).toContain("108% de daño de arma más 95,04 p.");
+    // 71309: Mutilar 100 % de daño de arma más 88 p. (90 % y 79,2 hasta el 70959; ajuste del Pícaro del 4/12)
+    expect(mutilar.base).toContain("100% de daño de arma más 88 p.");
+    // 88 x 1,2 = 105,6 (el 20 % no se aplica al porcentaje y al daño plano a la vez)
+    expect(mutilar.mod).toContain("120% de daño de arma más 105,6 p.");
   });
 
   it("Mutilar recibe los talentos pasivos que la nombran (Sangre fría es activo y no suma de forma permanente) porque su daño vive en un hechizo con la máscara que ellos usan", () => {
@@ -178,6 +180,9 @@ describe("habilidades que el texto de un talento nombra y su máscara (propia o 
     "warlock: Marca demoníaca → Amenaza": "ruido: palabra genérica",
     "warlock: Secuelas → Conflagrar": "ruido: Conflagrar solo recibe un aturdimiento (aura 42), sin cifra de daño",
     "druid: Forma de lechúcico lunar → Forma de lechúcico lunar": "ruido: el talento se llama así",
+    // 71309 (ajuste del Druida Equilibrio del 25/11): Eclipse gana un efecto de crítico de Cólera (aura 107, máscara de Cólera) y entra en esta lista; el recorte de lanzamiento de Fuego estelar es
+    // un efecto dummy (aura 4) del propio talento, con cargas que consume Fuego estelar: el motor no lo cuantifica y se conserva el texto del cliente (criterio 7)
+    "druid: Eclipse → Fuego estelar": "real, sin cuantificar: el recorte de lanzamiento por cargas de Cólera es un efecto dummy (aura 4) y no un modificador; solo el crítico de Cólera llega por máscara",
   };
 
   it("lista exacta (propia o por hechizo disparado)", () => {

@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { addPoint, applyModifiers, collectStatEffects, findAbility, indexClass, ruleAbilityDetail, ruleAppliesTo, ruleLines, spellModifiersOf, type Build } from "../src/index.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const D = join(root, "data", "forever", "1.60.1.70959");
+const D = join(root, "data", "forever", "1.60.1.71309");
 const json = (f: string) => JSON.parse(readFileSync(join(D, f), "utf8"));
 const rogue = indexClass(ClassTalents.parse(json("classes/rogue.json")));
 const legacy = indexClass(ClassTalents.parse(json("legacy.json")));
@@ -88,8 +88,9 @@ describe("texto de las habilidades del Pícaro", () => {
     const text = renderAbilityText(evis, applyModifiers(evis, 60, [])).map((p) => p.text).join("");
     expect(text).not.toContain("${");
     expect(text).not.toContain("…");
-    expect(text).toContain("1 punto: 224-332");
-    expect(text).toContain("5 puntos: 904-1012");
+    // 71309: Eviscerar +11 % (ajuste del 4/12); 224-332 y 904-1012 hasta el 70959
+    expect(text).toContain("1 punto: 249-369");
+    expect(text).toContain("5 puntos: 1005-1125");
     expect(text).toContain("Remate que inflige daño por cada punto de combo");
   });
 });

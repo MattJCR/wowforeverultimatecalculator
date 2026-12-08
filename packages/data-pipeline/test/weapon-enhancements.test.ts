@@ -8,7 +8,7 @@ import { SpellTables } from "../src/spell-tables.js";
 import { buildWeaponEnhancements } from "../src/weapon-enhancements.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const BUILD = "1.60.1.70959";
+const BUILD = "1.60.1.71309";
 const RAW = join(root, "data", "raw", `${BUILD}-hotfix`);
 
 describe.skipIf(!["ItemSparse", "SpellItemEnchantment", "SpellEquippedItems"].every((t) => existsSync(join(RAW, `${t}.csv`))))("mejoras temporales de arma del cliente", () => {
@@ -45,7 +45,7 @@ describe.skipIf(!["ItemSparse", "SpellItemEnchantment", "SpellEquippedItems"].ev
   it("venenos: solo pícaros, con cargas y la probabilidad por golpe del encantamiento", () => {
     const instant = byItem(6947);
     expect(instant).toMatchObject({ kind: "proc", classMask: 8, charges: 60 });
-    expect(instant.effects[0]!.proc).toMatchObject({ chancePct: 20, damage: { average: 15 } });
+    expect(instant.effects[0]!.proc).toMatchObject({ chancePct: 20, damage: { average: 18 } }); // 15 hasta el 70959: Veneno instantáneo +20 % (ajuste del Pícaro del 4/12)
     expect(byItem(2892).effects[0]!.proc!.chancePct).toBe(30); // veneno mortal
   });
 

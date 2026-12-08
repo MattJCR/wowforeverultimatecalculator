@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { abilityEffectSummary, applyModifiers, collectStatEffects, damageDonePct, dealsDamage, healsTarget, indexClass, rankAtLevel, spellModifiersOf, type Build } from "../src/index.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const D = join(root, "data", "forever", "1.60.1.70959");
+const D = join(root, "data", "forever", "1.60.1.71309");
 const json = (f: string) => JSON.parse(readFileSync(join(D, f), "utf8"));
 const load = (token: string) => ({ cls: indexClass(ClassTalents.parse(json(`classes/${token}.json`))), abilities: Abilities.parse(json(`abilities/${token}.json`)), rules: TalentRules.parse(json(`rules/${token}.json`)) });
 const only = (cls: ReturnType<typeof indexClass>, name: string): Build => {
@@ -70,11 +70,11 @@ describe("daño infligido por escuela", () => {
     }
   });
 
-  it("los permanentes sí suman: Furia de luna (+10 % Naturaleza y Arcano), Naturalista (+10 % a todo; +5 % hasta el 70685), Luz abrasadora (+5 % Sagrado)", () => {
+  it("los permanentes sí suman: Naturalista (+10 % a todo; +5 % hasta el 70685), Luz abrasadora (+5 % Sagrado)", () => {
     const druid = load("druid");
     const dfx = (name: string) => collectStatEffects({ cls: druid.cls, classBuild: only(druid.cls, name), legacy: null, legacyBuild: {}, race: null, abilities: druid.abilities, rules: druid.rules });
-    expect(damageDonePct(dfx("Furia de luna"), 8 | 64)).toBe(10);
-    expect(damageDonePct(dfx("Furia de luna"), 4)).toBe(0);
+    // Furia de luna (+10 % Naturaleza y Arcano) salió del árbol el 25/11 (71139: pasa a Estado onírico) y ese +10 % vive ahora en la Forma de lechúcico lunar,
+    // que es una forma (efecto temporal, sin modelar: el motor solo calcula las formas de oso y gato) y no un permanente
     expect(damageDonePct(dfx("Naturalista"), 1)).toBe(10);
     expect(damageDonePct(dfx("Naturalista"), 4)).toBe(10);
     expect(damageDonePct(fx("Luz abrasadora"), 2)).toBe(5);

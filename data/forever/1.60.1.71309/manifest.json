@@ -1,0 +1,600 @@
+{
+  "schemaVersion": 1,
+  "build": "1.60.1.71309",
+  "locale": "esES",
+  "generatedAt": "2026-12-08T16:06:17.114Z",
+  "hotfixesApplied": true,
+  "source": "Cliente WoW Forever beta (solo lectura) via wow.tools.local; ver docs/EXTRACTION.md",
+  "classes": [
+    {
+      "classId": 1,
+      "className": "Guerrero",
+      "iconFileDataId": 626008,
+      "traitTreeId": 1117,
+      "talentCount": 53,
+      "specNames": [
+        "Armas",
+        "Furia",
+        "Protección"
+      ],
+      "inactiveCount": 0,
+      "file": "classes/warrior.json",
+      "sha256": "51edd8713c80d13041ebfedaff9b193b982df0b00a17b485da36b303d113f28d",
+      "warnings": 0
+    },
+    {
+      "classId": 2,
+      "className": "Paladín",
+      "iconFileDataId": 626003,
+      "traitTreeId": 1100,
+      "talentCount": 51,
+      "specNames": [
+        "Sagrado",
+        "Protección",
+        "Reprensión"
+      ],
+      "inactiveCount": 0,
+      "file": "classes/paladin.json",
+      "sha256": "8b9dce30fbfb6167ec03c79c97a0ec7a5b2f6bbc075b6538d6dc8e502b90e59f",
+      "warnings": 0
+    },
+    {
+      "classId": 3,
+      "className": "Cazador",
+      "iconFileDataId": 626000,
+      "traitTreeId": 1091,
+      "talentCount": 50,
+      "specNames": [
+        "Dominio de bestias",
+        "Puntería",
+        "Supervivencia"
+      ],
+      "inactiveCount": 0,
+      "file": "classes/hunter.json",
+      "sha256": "550562f8875d0d60d1ce354cb836af81334e9b111846905a8d5d76edbcf9d2f6",
+      "warnings": 0
+    },
+    {
+      "classId": 4,
+      "className": "Pícaro",
+      "iconFileDataId": 626005,
+      "traitTreeId": 1111,
+      "talentCount": 54,
+      "specNames": [
+        "Asesinato",
+        "Combate",
+        "Sutileza"
+      ],
+      "inactiveCount": 0,
+      "file": "classes/rogue.json",
+      "sha256": "001f6945bed8e8a79002384ec698dd00591fb754c9ac1f04a720d8e228c35e60",
+      "warnings": 0
+    },
+    {
+      "classId": 5,
+      "className": "Sacerdote",
+      "iconFileDataId": 626004,
+      "traitTreeId": 1114,
+      "talentCount": 52,
+      "specNames": [
+        "Disciplina",
+        "Sagrado",
+        "Sombra"
+      ],
+      "inactiveCount": 0,
+      "file": "classes/priest.json",
+      "sha256": "09331d22ce18a82a772973b211c80c14a3506c3e4704d4f1740a10c362d51fa0",
+      "warnings": 0
+    },
+    {
+      "classId": 7,
+      "className": "Chamán",
+      "iconFileDataId": 626006,
+      "traitTreeId": 1082,
+      "talentCount": 50,
+      "specNames": [
+        "Elemental",
+        "Mejora",
+        "Recuperación"
+      ],
+      "inactiveCount": 0,
+      "file": "classes/shaman.json",
+      "sha256": "7fb0b826898942cdde9f6c4ea23304cd567455d525fa0acca324af2d8af5aa25",
+      "warnings": 0
+    },
+    {
+      "classId": 8,
+      "className": "Mago",
+      "iconFileDataId": 626001,
+      "traitTreeId": 1112,
+      "talentCount": 53,
+      "specNames": [
+        "Arcano",
+        "Fuego",
+        "Escarcha"
+      ],
+      "inactiveCount": 0,
+      "file": "classes/mage.json",
+      "sha256": "b5db4bd51281e48f2b2f06345de45aa36c03ff0d7b6801193c3b5df48e60baf1",
+      "warnings": 0
+    },
+    {
+      "classId": 9,
+      "className": "Brujo",
+      "iconFileDataId": 626007,
+      "traitTreeId": 1116,
+      "talentCount": 52,
+      "specNames": [
+        "Aflicción",
+        "Demonología",
+        "Destrucción"
+      ],
+      "inactiveCount": 0,
+      "file": "classes/warlock.json",
+      "sha256": "a5656e7f8bdbfbd58af342f61f295046e46594365e170bc5d1316253821ae289",
+      "warnings": 1
+    },
+    {
+      "classId": 11,
+      "className": "Druida",
+      "iconFileDataId": 625999,
+      "traitTreeId": 1089,
+      "talentCount": 52,
+      "specNames": [
+        "Equilibrio",
+        "Combate feral",
+        "Recuperación"
+      ],
+      "inactiveCount": 0,
+      "file": "classes/druid.json",
+      "sha256": "b82ef5a139c19744f7adcdd3b13e52d0cd21f391519873c177d7fe56e32d64ae",
+      "warnings": 0
+    }
+  ],
+  "legacy": {
+    "file": "legacy.json",
+    "sha256": "0b4de163583b59c4cba8f9e6d23c9294188a57323887dfb529cd1397bb290597",
+    "talentCount": 27,
+    "unplacedEntries": 30
+  },
+  "combatFormulas": {
+    "file": "combat-formulas.json",
+    "sha256": "c30fb940b87c34e66747931c0ab0740e7577a8129d712a20a441928b736e6ef2"
+  },
+  "rules": [
+    {
+      "classId": 1,
+      "file": "rules/warrior.json",
+      "sha256": "db495c891cfb556cbc887d597fce8dff9c7388e5e15fdec1a7b1d44367e1f784",
+      "ruleCount": 9
+    },
+    {
+      "classId": 2,
+      "file": "rules/paladin.json",
+      "sha256": "6af2f988b5f93116d4f429f02ceaa65d0158239c43eb584bd0f9ebf82cae7809",
+      "ruleCount": 6
+    },
+    {
+      "classId": 3,
+      "file": "rules/hunter.json",
+      "sha256": "20e261f8fbf1362c1386f65e0b28a5d59900f09ea5c467757b44c2b7205c0f82",
+      "ruleCount": 7
+    },
+    {
+      "classId": 4,
+      "file": "rules/rogue.json",
+      "sha256": "ddf8b9b7705fb26b816c39e904f88a4e8589f72e64532795c41519c34349fefd",
+      "ruleCount": 13
+    },
+    {
+      "classId": 5,
+      "file": "rules/priest.json",
+      "sha256": "811e26b4fed92de3a47e1ed336afa65687889d0c69e5a01d9e242e84d2455df1",
+      "ruleCount": 10
+    },
+    {
+      "classId": 7,
+      "file": "rules/shaman.json",
+      "sha256": "c77a157307ab8aba2914878f7d17c37f1ab11984f8133271a2ba8f361ef67e33",
+      "ruleCount": 8
+    },
+    {
+      "classId": 8,
+      "file": "rules/mage.json",
+      "sha256": "52acbc3c3679ad48bd66a802a383c9aa17211c63a432eac46a9b18fff48d64c2",
+      "ruleCount": 17
+    },
+    {
+      "classId": 9,
+      "file": "rules/warlock.json",
+      "sha256": "26a7349dec7a1e2a8b0db450ac29097960131a6d80da0ace89c372eb7c7f353f",
+      "ruleCount": 6
+    },
+    {
+      "classId": 11,
+      "file": "rules/druid.json",
+      "sha256": "18cbe8fd25f0090f553d2bb05a3c5148d40d01463a5be114eb195ec54b3f0822",
+      "ruleCount": 4
+    }
+  ],
+  "abilities": [
+    {
+      "classId": 1,
+      "file": "abilities/warrior.json",
+      "sha256": "1c1744102004fcc7e2428a62744f21cdfb65ad800a9565705a275262a6cc6983",
+      "abilityCount": 51,
+      "rankCount": 126
+    },
+    {
+      "classId": 2,
+      "file": "abilities/paladin.json",
+      "sha256": "28a227262ca851d8d7bc81a48bbe5c4082ffd6e3143f0aa73e5307c2b539d60a",
+      "abilityCount": 67,
+      "rankCount": 186
+    },
+    {
+      "classId": 3,
+      "file": "abilities/hunter.json",
+      "sha256": "b77a29d12c6c1c236c9c55eb3d7b380d1b712247a65abfe70cd6b23053fa9bce",
+      "abilityCount": 68,
+      "rankCount": 171
+    },
+    {
+      "classId": 4,
+      "file": "abilities/rogue.json",
+      "sha256": "c5b7d7d7f6eafaa7a2413b00b833459b00d63de440cc73e69fead754e7f6e757",
+      "abilityCount": 56,
+      "rankCount": 140
+    },
+    {
+      "classId": 5,
+      "file": "abilities/priest.json",
+      "sha256": "e25501ea36a74dfd024e4cf0211816b47ceda4b8401e32aeb78e736bfd615065",
+      "abilityCount": 75,
+      "rankCount": 269
+    },
+    {
+      "classId": 7,
+      "file": "abilities/shaman.json",
+      "sha256": "74adc258728051792aab9a8104ce98b9600c51501818ae3c004408962d8490fb",
+      "abilityCount": 66,
+      "rankCount": 207
+    },
+    {
+      "classId": 8,
+      "file": "abilities/mage.json",
+      "sha256": "7b006f42fcb84e91cc0e56dd12371fd2bfde38017a13a69bdaa8c7fd7330a3c5",
+      "abilityCount": 72,
+      "rankCount": 220
+    },
+    {
+      "classId": 9,
+      "file": "abilities/warlock.json",
+      "sha256": "fcd42ac1028b958aec8103a508ba2e4e505f16865c38fd06763bfc4b1d5b2505",
+      "abilityCount": 66,
+      "rankCount": 198
+    },
+    {
+      "classId": 11,
+      "file": "abilities/druid.json",
+      "sha256": "834f6081916daf4e9e616998ede69ca1ea02d96e7bb9dbbeec553b54bbd47af5",
+      "abilityCount": 69,
+      "rankCount": 223
+    }
+  ],
+  "clientStats": {
+    "file": "client-stats.json",
+    "sha256": "1614c49390d4380679ddf6bca3beb9ff13dadbbabed29f8343ea62d2f7083cec"
+  },
+  "combatRatings": {
+    "file": "combat-ratings.json",
+    "sha256": "8ce7eacde767f6e8455a6a00ed55a3ef4d4ec148ce4cba5851edf1155c8ea66c"
+  },
+  "enchants": {
+    "file": "enchants.json",
+    "sha256": "079909273cffb737a538752ff9339101a18bd548c7cfa7872c3eb47909f47eb4",
+    "count": 246
+  },
+  "weaponEnhancements": {
+    "file": "weapon-enhancements.json",
+    "sha256": "73d2e347f79b264ca1a83c0085df305ae779d36ba26a24a66e55d90ae69477d8",
+    "count": 85
+  },
+  "itemSources": {
+    "file": "sources.json",
+    "sha256": "3e59b74181bad12e3ccb9aaa3f98d4ecc440986d02a8c0668b5c233fdad5da57",
+    "count": 1511
+  },
+  "buffs": {
+    "file": "buffs.json",
+    "sha256": "70e0d4e4db1b20d5e4f91232899a924166cf4c76e145de98d6edb04ef4382d6d",
+    "count": 310
+  },
+  "randomSuffixes": {
+    "file": "random-suffixes.json",
+    "sha256": "99b446cf8627679ea3c78d5321ee63cb442fea372368a250a06ed97a199a5397",
+    "count": 160
+  },
+  "items": {
+    "file": "items.json",
+    "sha256": "d3799dd520268fb0826577def69b66ee89b8890e91c5d036a7a4251fed6dfd09",
+    "itemCount": 13145,
+    "unavailableCount": 4908
+  },
+  "equipRules": {
+    "file": "equip-rules.json",
+    "sha256": "5e426a7d285eff7e67b62d6f09e5e2bc8bc19e68374a59a8a87e14de65917f92"
+  },
+  "stats": {
+    "file": "stats.json",
+    "sha256": "2bc56cf85c3a526de1a282855ca48492eb4b1e97066440cc07a52540293b2fbe",
+    "comboCount": 56,
+    "missingCount": 0
+  },
+  "races": {
+    "file": "races.json",
+    "sha256": "5794a4973631625dbf0f415b7c60723c1ba92de40f7304cbdfff0a8c78335344",
+    "raceCount": 10
+  },
+  "icons": {
+    "file": "icons.json",
+    "count": 2027,
+    "sha256": "d8dcf5a3e4efa07b83481fda71f05ce3de0690e9852e24c080cd5313e259c65b"
+  },
+  "english": {
+    "file": "i18n/en.json",
+    "sha256": "379652efc078726476d7c13f43a63d78c18f8c240ee857544ca3fe120287ccf2"
+  },
+  "unassigned": {
+    "file": "unassigned.json",
+    "sha256": "9ff697a8fcc91127bc02c70a05c08aa47f1a29861aa04699a2f606a29fc78585",
+    "orphanEntries": 107,
+    "alternativeTrees": 4
+  },
+  "unresolvedTrees": [
+    {
+      "traitTreeId": 1066,
+      "nodeCount": 1,
+      "reason": "arbol demasiado pequeno para ser de clase (< 30 nodos)"
+    },
+    {
+      "traitTreeId": 1083,
+      "nodeCount": 35,
+      "reason": "alternativa descartada para Druida: el arbol 1089 es mas completo (52 talentos)"
+    }
+  ],
+  "inputs": [
+    {
+      "table": "ArmorLocation",
+      "sha256": "522620c34f43048642ba1b3cc8e056b04ac35c8634f28f76bb5b702cb849d180"
+    },
+    {
+      "table": "CharBaseInfo",
+      "sha256": "cdb85d024a429cfd3ba83373acc4d43751cbe9d6b5d4d1dd8f7059c3a010bba4"
+    },
+    {
+      "table": "ChrClasses",
+      "sha256": "96423c348059a3a8791857a449a0382a66de13e77cd11fb1c8a147c8fd9ee8cc"
+    },
+    {
+      "table": "ChrRaceRacialAbility",
+      "sha256": "c82180d5ef6df131a37978b46a48af48f105a26929d17692f969411af6b10083"
+    },
+    {
+      "table": "ChrRaces",
+      "sha256": "55e47830ceda63f35c1d0ff6664f5dea4779f66b157cd49d7a4dcc9a061d0668"
+    },
+    {
+      "table": "CurvePoint",
+      "sha256": "7b6d68ace7ce1b343d9e4c64f67ea9167c2bf56f011ed70a27416c2720a842fa"
+    },
+    {
+      "table": "Item",
+      "sha256": "216f23e2e6a84c856da0ac932f618d0ef377f27669b5119190d7effb0959ed39"
+    },
+    {
+      "table": "ItemArmorQuality",
+      "sha256": "5ed97d2c16c482a11a3f8a39f2766d4ccc37d76b7753e1f81a990d92943634e8"
+    },
+    {
+      "table": "ItemArmorShield",
+      "sha256": "8e72b68a4fde4fe6e645696142591f51c67f75ea53e060ab63d5ae85918fa9ef"
+    },
+    {
+      "table": "ItemArmorTotal",
+      "sha256": "5ca71af99322153b7ff7a036285970b3c2eeddfed8d1607de9c83a26e13786be"
+    },
+    {
+      "table": "ItemDamageOneHand",
+      "sha256": "8fe09490706309d2681660588b276cb387b0b0ce66006de1dcb8c7bc0819a390"
+    },
+    {
+      "table": "ItemDamageRanged",
+      "sha256": "241b1f4229c5183365ebd883fa2b905b7200975fe67cd601fe678f5970f2129e"
+    },
+    {
+      "table": "ItemDamageThrown",
+      "sha256": "085ce6b3b06e93eac737a17b4e90e5b5d7d00d38f536aeea9c466e5d5e5daf54"
+    },
+    {
+      "table": "ItemDamageTwoHand",
+      "sha256": "38cfefde9ca85420816fbd2010fc6971a6d52d20dfdb2479f60ec06ed9f401a0"
+    },
+    {
+      "table": "ItemDamageWand",
+      "sha256": "1b730eeec0d91c5c9749b0c65a9b0002e206e751e5245f235e4d0c0f975f2d46"
+    },
+    {
+      "table": "ItemEffect",
+      "sha256": "e91052b4010bce9afdafb0b1ca1b7e763e3654dec89a6082bdd387c44850889c"
+    },
+    {
+      "table": "ItemLimitCategory",
+      "sha256": "522c4ded57e9b07c015c6b9d6eb473ccd306ba8d6840740c4b1e8a91747a4fdc"
+    },
+    {
+      "table": "ItemSet",
+      "sha256": "171e878421a660aaa5d32991375fd9a7a972979427927aeece3f5813388fe9e9"
+    },
+    {
+      "table": "ItemSetSpell",
+      "sha256": "0932c14e97d29d92d29f76aa96eddc3b91105b3f068fc09196d67fdc0aad05b6"
+    },
+    {
+      "table": "ItemSparse",
+      "sha256": "510bf1a09a2facd9b9fec206be1c698db67aab9066f2ebb4834952f0ec485694"
+    },
+    {
+      "table": "ItemXItemEffect",
+      "sha256": "34d46654ed2c326c2bba8fffd8913d4ef1c52f509b66afc5a526a6d96dad25f5"
+    },
+    {
+      "table": "PlayerExpectedStat",
+      "sha256": "0185efdd603a19363b690b6f8fb804c07a760d558bb08b3f475a39d6b6d5b850"
+    },
+    {
+      "table": "RandPropPoints",
+      "sha256": "a0dbf24d8ff14a1f9f060eb29c6be08a8df73ed63c0ccec83156110707525acf"
+    },
+    {
+      "table": "SkillLine",
+      "sha256": "7d04a24c9e9f64b01c928db6067d2d1cb7867ae136acb1772ce459591f7def88"
+    },
+    {
+      "table": "SkillLineAbility",
+      "sha256": "70c6e56c4fc933bb251d564d7b73adba50118da3f50f63e7b2243a5f1e0242e6"
+    },
+    {
+      "table": "SkillRaceClassInfo",
+      "sha256": "b9fee146076918ab71523e7dfde4636f1932f3026f3e6db80a1f06207d278cb2"
+    },
+    {
+      "table": "Spell",
+      "sha256": "681c7bb4d3a982a0de3a294e51755f161689ce74ac186af5b366376a8603c9c7"
+    },
+    {
+      "table": "SpellAuraOptions",
+      "sha256": "a79fd95224ff5db26829c8141b5b331524ea4f966358839c99c175e3e06c5756"
+    },
+    {
+      "table": "SpellCastTimes",
+      "sha256": "ee67bc336db6c67f287cfaba0145ed67d54ec5ab843a97ac70089c13e2b704ce"
+    },
+    {
+      "table": "SpellCategories",
+      "sha256": "a1e0a106ec79f67dfc10db74501b230d8fe41d641a935c0ede1841a540c7a2c9"
+    },
+    {
+      "table": "SpellClassOptions",
+      "sha256": "66bbd4501c12142a60c19d9a4bfd76f0cef0391c815860bd6d4b6abc3134b923"
+    },
+    {
+      "table": "SpellCooldowns",
+      "sha256": "cf546e9e055b1ba644aa27d0be99880aca79117f4c92a71e748cd1dd97465bf3"
+    },
+    {
+      "table": "SpellDescriptionVariables",
+      "sha256": "a1a9c240fd9347b978ae5f53e203472418df6dd08ca4972261a17f3dbee2ea6b"
+    },
+    {
+      "table": "SpellDuration",
+      "sha256": "39989314b4f65a936a3e3812b2032b96d66487ff129d69601c4e197f9b4226a9"
+    },
+    {
+      "table": "SpellEffect",
+      "sha256": "d4675899a6de9ed299d518e8cca16d34796ed47154a2559dd8d065a4ca2bdeed"
+    },
+    {
+      "table": "SpellEquippedItems",
+      "sha256": "60074b18b360f1f607622c2342f5c2e249a78478c17036657ff0adfa700521c1"
+    },
+    {
+      "table": "SpellItemEnchantment",
+      "sha256": "0c9e531f48b74837e72bec2b9b1c7ca6c18c4cd6e7e040fae26aaf8de18199e1"
+    },
+    {
+      "table": "SpellLevels",
+      "sha256": "077d50f3f020b391ffce8db37210e71375a2c7aa104b6bb3c86b1bc03d2e2a30"
+    },
+    {
+      "table": "SpellMisc",
+      "sha256": "d84f294070b6fd5c0c3f43eb256562a4d9b428072b552b9d377502192578adac"
+    },
+    {
+      "table": "SpellName",
+      "sha256": "04630b8195daf272b63f226467a3cd77edb593d86520325dbb9590a303d3002d"
+    },
+    {
+      "table": "SpellPower",
+      "sha256": "aff0e58c5844787c698327204b542705b2e4e10b71735befcfb0f676ef40b9c3"
+    },
+    {
+      "table": "SpellProcsPerMinute",
+      "sha256": "9b5de43a964598104e29b08c4f91c7182390f622000d08de8b4a19e521e9ab51"
+    },
+    {
+      "table": "SpellRadius",
+      "sha256": "2fc7e3d8f6a33a10d09ac8d491ca87e989750b4aa354a02b67fa77de3e141d48"
+    },
+    {
+      "table": "SpellRange",
+      "sha256": "827e28ce9c8be45ce02fd5270249e74810ea3608e6f3989fc154151efadf44fe"
+    },
+    {
+      "table": "SpellTargetRestrictions",
+      "sha256": "e70b53771420d983ff5a797798808390533130c4f8167851a65c99749a1d0664"
+    },
+    {
+      "table": "SpellXDescriptionVariables",
+      "sha256": "a1b0eb755c5612a1f59606fd5d8380246c1383f153f76f4eef6cd8a20b5e3666"
+    },
+    {
+      "table": "TalentTab",
+      "sha256": "2b246fe95649602a0990a986bf516d05a41a4576031001b1f150ef92a135eaee"
+    },
+    {
+      "table": "TraitCond",
+      "sha256": "d2d430f5d7181e461e67ae9449b40bd5db50a210a047270058d393e324e81f2e"
+    },
+    {
+      "table": "TraitCurrency",
+      "sha256": "15a4f005a701630c67ad749075815eef548ffa22d31fbcaeba8e26e7b0051e47"
+    },
+    {
+      "table": "TraitDefinition",
+      "sha256": "379ba760a5cf44ee9a6565633f46209f76283d650bd3799713a0a4708a8fe655"
+    },
+    {
+      "table": "TraitDefinitionEffectPoints",
+      "sha256": "07e2da6b032e4b37c3b9489da63fcd7c31523db9bc70216ea61401dad816a075"
+    },
+    {
+      "table": "TraitEdge",
+      "sha256": "3edeb0553f2b639a0023c17bca9a0211e409778152349a1e04de72911c29d36c"
+    },
+    {
+      "table": "TraitNode",
+      "sha256": "75da9ce34b368bd69ff6f654834e913b1501893132c05bb2a25b634837deba7a"
+    },
+    {
+      "table": "TraitNodeEntry",
+      "sha256": "0ebbcf0340f46b361c543a15de8ca10ede6fe9679d5e5e3d03dbebd8911187dd"
+    },
+    {
+      "table": "TraitNodeGroupXTraitCond",
+      "sha256": "7621d74a79da33a90c5a506f8b08867af3873ff3ec1654ea7934a376db85f8c6"
+    },
+    {
+      "table": "TraitNodeGroupXTraitNode",
+      "sha256": "e6667226288fe48b9d5811a7633f7a2c2de733265fb10f2714fa09c834bc7088"
+    },
+    {
+      "table": "TraitNodeXTraitNodeEntry",
+      "sha256": "df9aa607c6fe33592adc9ac98b0c583768027502064f1eb66b751a118138a275"
+    },
+    {
+      "table": "TraitTree",
+      "sha256": "5f4471fdf4dc1a54fc6137d6b18613f7fb4017fbfe79bc77d84a064ec7511878"
+    }
+  ]
+}

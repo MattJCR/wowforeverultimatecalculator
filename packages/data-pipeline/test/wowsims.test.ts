@@ -10,7 +10,7 @@ import { loadRetired } from "../src/server-retired.js";
 import { applyWowsims, buildCombatRatings, buildEnchants, buildRandomSuffixes, type WowsimsDb } from "../src/wowsims.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const BUILD = "1.60.1.70959";
+const BUILD = "1.60.1.71309";
 const WS = join(root, "data", "external", "wowsims");
 const RAW = join(root, "data", "raw", `${BUILD}-hotfix`);
 const ready = existsSync(join(WS, "db.json")) && existsSync(join(WS, "CombatRatings.txt")) && existsSync(join(RAW, "RandPropPoints.csv"));
@@ -120,11 +120,13 @@ describe.skipIf(!ready)("datos de la comunidad (MIT, `community`)", () => {
     const byId = new Map(client.items.map((i) => [i.id, i]));
     const so = (w: (typeof db.items)[number]) => Object.values(w.scalingOptions ?? {})[0];
 
+    const TIER1_ILVL_60 = [...Array.from({ length: 68 }, (_, i) => 273884 + i), 276538, 276539, 276540, 276541];
     it("calidad y nivel de objeto coinciden en TODOS", () => {
       expect(common.length).toBeGreaterThan(8100); // retirados (6/11): el servidor no devuelve unos 1 400 objetos y salen del conjunto
       expect(common.filter((w) => byId.get(w.id)!.quality !== w.quality)).toHaveLength(0);
       // 17/11 (70938, tercera lectura): el hotfix baja de 66 a 65 el nivel de objeto de las 4 Cartas de la Luna Negra; esta copia de la comunidad (21/10) aún trae 66
-      expect(common.filter((w) => so(w)?.ilvl !== undefined && so(w)!.ilvl !== byId.get(w.id)!.itemLevel).map((w) => w.id)).toEqual([19287, 19288, 19289, 19290]);
+      expect(common.filter((w) => so(w)?.ilvl !== undefined && so(w)!.ilvl !== byId.get(w.id)!.itemLevel).map((w) => w.id)).toEqual([19287, 19288, 19289, 19290, ...TIER1_ILVL_60]);
+      // 8/12 (71309): el cliente baja de 61 a 60 el nivel de objeto de las 72 piezas del Tier 1 (conjuntos de nivel 60 de las 9 clases y 4 piezas más, ids 273884-273951 y 276538-276541; sin anuncio en las notas); la copia de la comunidad (21/10) aún trae 61 y manda el cliente
     });
 
     it("daño y velocidad de arma coinciden (±1) salvo cañas de pescar y objetos sin tabla: armas de lanzador y a distancia con las reglas del cliente", () => {
@@ -161,7 +163,8 @@ describe.skipIf(!ready)("datos de la comunidad (MIT, `community`)", () => {
     });
 
     it("«único-equipado» y valor de bloqueo: sin diferencias", () => {
-      expect(common.filter((w) => !!w.unique !== (byId.get(w.id)!.maxCount === 1 || byId.get(w.id)!.uniqueEquipped))).toHaveLength(0);
+      // 8/12 (71309): Sortija de Don Julio (19325) y Sortija de Don Rodrigo (21563) dejan de ser únicas por separado y comparten categoría de equipo (hotfix del 25/11, notas de Blizzard); la copia de la comunidad las trae únicas
+      expect(common.filter((w) => !!w.unique !== (byId.get(w.id)!.maxCount === 1 || byId.get(w.id)!.uniqueEquipped)).map((w) => w.id)).toEqual([19325, 21563]);
       const shields = common.filter((w) => w.weaponType === 7 && so(w)?.stats?.["24"]);
       expect(shields.length).toBeGreaterThan(200);
       const merged2 = new Map(merged.items.map((i) => [i.id, i]));
@@ -175,9 +178,11 @@ describe.skipIf(!ready)("datos de la comunidad (MIT, `community`)", () => {
         const mine = byId.get(w.id)!;
         return mine.classId === 4 && Math.abs((mine.armor ?? 0) - (so(w)?.stats?.["27"] ?? 0)) > 1;
       });
-      expect(bad).toHaveLength(0);
-      expect(byId.get(8198)!.bonusArmor).toBe(100);
-      expect(byId.get(8198)!.armor).toBeGreaterThan(100);
+      // 8/12 (71309): la armadura de las 68 piezas con armadura del Tier 1 baja un 1,4 % con su nivel de objeto 61 → 60; la copia de la comunidad conserva la anterior
+      expect(bad.map((w) => w.id)).toEqual(TIER1_ILVL_60.filter((id) => ![273905, 273921, 273925, 273941].includes(id))); // las otras 4 del rango (273905, 273921, 273925, 273941: guantes de 58,05) quedan dentro del ±1 de la copia
+      // 8/12 (71309): el cliente quita la armadura adicional a 7 piezas verdes (8198, 12610, 12611, 12613, 12614, 15053 y 272411; sin anuncio): el ejemplo pasa a los Guanteletes de mitril pesado
+      expect(byId.get(7919)!.bonusArmor).toBe(80);
+      expect(byId.get(7919)!.armor).toBeGreaterThan(80);
     });
   });
 
