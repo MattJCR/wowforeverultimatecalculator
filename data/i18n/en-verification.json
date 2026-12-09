@@ -1,12 +1,12 @@
 {
-  "build": "1.60.1.71309",
+  "build": "1.60.1.71346",
   "tablesBuild": "1.60.1.70888",
   "ranks": {
     "total": 1740,
-    "templated": 1722,
+    "templated": 1719,
     "named": 1740,
     "filledByOfficial": 189,
-    "own": 6
+    "own": 9
   },
   "nameDifferences": [
     "talento Golpes temerarios (nodo 113636): referencia «Raging Blows», oficial «Reckless Swings»",
@@ -36,7 +36,7 @@
     "nodesNamed": 58
   },
   "items": {
-    "total": 13145,
+    "total": 13148,
     "filled": 4394,
     "own": 12,
     "stillMissing": [
@@ -50,6 +50,9 @@
       12590,
       12592,
       12609,
+      12752,
+      12756,
+      12757,
       12895,
       12903,
       12929,

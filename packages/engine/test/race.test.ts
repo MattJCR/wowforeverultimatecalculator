@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { describeEffect, raceBonuses } from "../src/index.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const races = Races.parse(JSON.parse(readFileSync(join(root, "data", "forever", "1.60.1.71309", "races.json"), "utf8"))).races;
+const races = Races.parse(JSON.parse(readFileSync(join(root, "data", "forever", "1.60.1.71346", "races.json"), "utf8"))).races;
 const race = (id: number) => races.find((r) => r.id === id)!;
 const WARRIOR = 1;
 const ROGUE = 4;
@@ -139,7 +139,7 @@ describe("efectos disparados y procs", () => {
 
   it("describeEffect explica procs y regeneraciones periodicas con su contexto", () => {
     const touch = race(5).racials.find((a) => a.name === "Toque de la tumba")!.spells.find((s) => s.classMask === 400)!;
-    expect(describeEffect(touch.effects[0]!, touch)).toBe("30 % de probabilidad: drena hasta 5 % de tu salud máxima (enfriamiento interno 15 s)");
+    expect(describeEffect(touch.effects[0]!, touch)).toBe("30 % de probabilidad: drena hasta 4 % de tu salud máxima (enfriamiento interno 15 s)"); // 71346: el hotfix del 8/12 baja Toque de la tumba del 5 % al 4 % (notas de Blizzard)
     const cannibalize = race(5).racials.find((a) => a.name === "Canibalizar")!.spells[0]!;
     expect(describeEffect(cannibalize.effects.find((e) => e.kind === "periodic-health-pct")!, cannibalize)).toBe("35 % de la salud total (7 % cada 2 s)");
   });

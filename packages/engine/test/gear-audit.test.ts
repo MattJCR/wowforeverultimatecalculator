@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { classifyGearAuras, collectStatEffects, enchantEffectText, enchantStatLines, gearSpellModifiers, indexClass, isZoneOnlyEffect, type GearEffectSource } from "../src/index.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const D = join(root, "data", "forever", "1.60.1.71309");
+const D = join(root, "data", "forever", "1.60.1.71346");
 const has = existsSync(join(D, "items.json")) && existsSync(join(D, "enchants.json")) && existsSync(join(D, "classes", "mage.json"));
 const json = (f: string) => JSON.parse(readFileSync(join(D, f), "utf8"));
 
@@ -34,7 +34,9 @@ describe.skipIf(!has)("auditoría del equipo: encantamientos frente a la comunid
     return r;
   };
 
-  it("el cliente y la comunidad no se contradicen en ninguna cifra, y lo que la comunidad tiene lo tenemos", () => {
+  // 71346 (9/12): el hotfix del 8/12 sube «Defensa +5» (925: antes 2, ahora 5, como su nombre) y «PS +100» (1503: Lesser Arcanum of Constitution, +50 %, ahora 150) y la copia de la comunidad aún trae las cifras
+  // anteriores. Manda el cliente; si la comunidad se pone al día, la lista queda vacía.
+  it("el cliente y la comunidad solo se contradicen en los 2 encantamientos que el hotfix del 8/12 subió (la comunidad va por detrás), y lo que la comunidad tiene lo tenemos", () => {
     const conflicts: string[] = [];
     const missing: string[] = [];
     for (const e of unique) {
@@ -44,7 +46,7 @@ describe.skipIf(!has)("auditoría del equipo: encantamientos frente a la comunid
         else if (ours[k] !== v) conflicts.push(`${e.effectId} ${k}: cliente ${ours[k]}, comunidad ${v}`);
       }
     }
-    expect(conflicts).toEqual([]);
+    expect(conflicts).toEqual(["925 defense: cliente 5, comunidad 2", "1503 health: cliente 150, comunidad 100"]);
     expect(missing).toEqual([]);
   });
 
@@ -63,7 +65,7 @@ describe.skipIf(!has)("auditoría del equipo: encantamientos frente a la comunid
     expect(extra.get("physical-damage")).toHaveLength(13);
   });
 
-  it("el nombre del cliente no coincide con la cifra de su efecto en 2 encantamientos (3 hasta el 70685: el hotfix corrige «Defensa +6», que ya trae su 6; el cliente y la comunidad coinciden en la cifra del efecto): se usa la del efecto", () => {
+  it("el nombre del cliente no coincide con la cifra de su efecto en 2 encantamientos (3 hasta el 70685: el hotfix corrige «Defensa +6», que ya trae su 6; desde el 71346 el 925 «Defensa +5» ya trae su 5, pero «PS +100» (1503) trae 150 por el hotfix del 8/12 que subió la vida un 50 %): se usa la del efecto", () => {
     const differs: string[] = [];
     for (const e of unique) {
       const lines = enchantStatLines(e).filter((l) => l.source === "client");
@@ -71,7 +73,7 @@ describe.skipIf(!has)("auditoría del equipo: encantamientos frente a la comunid
       if (lines.length === 0 || nums.length === 0) continue;
       if (!lines.some((l) => nums.includes(l.value))) differs.push(`${e.effectId} «${e.name}» → ${lines.map((l) => `${l.key}=${l.value}`).join(", ")}`);
     }
-    expect(differs).toEqual(["925 «Defensa +5» → defense=2", "2618 «Agilidad +15» → agility=9"]);
+    expect(differs).toEqual(["1503 «PS +100» → health=150", "2618 «Agilidad +15» → agility=9"]);
   });
 
   it("el encantamiento 7664 («+$1220596M1% de probabilidad de golpe crítico») ya no lleva marcadores y su porcentaje sale de su hechizo", () => {
@@ -187,7 +189,7 @@ describe.skipIf(!has)("auditoría del equipo: bonos de conjunto, efectos de obje
     const stats = (id: number) => Object.fromEntries(classifyGearAuras(unique.find((e) => e.spellId === id)!.auras, unique.find((e) => e.spellId === id)!.text, { trustValues: true }).stats.map((s) => [s.key, s.value]));
     expect(stats(23562)).toEqual({ "block-value": 30 });
     expect(stats(15345)).toEqual({ mana: 150 }); // Maná +150
-    expect(stats(15388)).toEqual({ health: 100 }); // PS +100
+    expect(stats(15388)).toEqual({ health: 150 }); // «PS +100» con el efecto subido a 150 por el hotfix del 8/12 (71346)
     expect(stats(21347)).toEqual({ "health-regen": 15 });
     expect(stats(15763)).toEqual({ "skill-swords": 6 });
     expect(stats(7534)).toEqual({ "skill-daggers": 1 });

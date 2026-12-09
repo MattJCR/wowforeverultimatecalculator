@@ -17,7 +17,7 @@ import { buildLegacy } from "../src/legacy.js";
 import { buildUnassigned } from "../src/unassigned.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const BUILD = "1.60.1.71309";
+const BUILD = "1.60.1.71346";
 const load = (dir: string) => buildClassTalents(openRawTables(join(root, "data", "raw", dir)), BUILD, "esES");
 
 /** Con los hotfixes de la cache del juego aplicados: la verdad "en vivo". */
@@ -28,7 +28,7 @@ const legacyData = buildLegacy(openRawTables(join(root, "data", "raw", `${BUILD}
 const byToken = (r: typeof live, t: string) => r.classes.find((c) => c.classToken === t)!;
 const TOKENS = ["DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR"];
 
-describe("arboles de talentos de Forever (cliente 1.60.1.71309, con hotfixes)", () => {
+describe("arboles de talentos de Forever (cliente 1.60.1.71346, con hotfixes)", () => {
   it("cumple el esquema en todas las clases", () => {
     for (const c of live.classes) expect(() => ClassTalents.parse(c)).not.toThrow();
   });
@@ -768,11 +768,11 @@ describe("raciales cuyo valor esta en otro hechizo o es un proc", () => {
   const racesData = buildRaces(openRawTables(join(root, "data", "raw", `${BUILD}-hotfix`)), BUILD, "esES", live.spells);
   const spells = (raceId: number, name: string) => racesData.races.find((r) => r.id === raceId)!.racials.find((a) => a.name === name)!.spells;
 
-  it("Toque de la tumba: 20 % (guerrero, paladin, picaro) o 30 % (lanzadores), 5 % de la salud maxima, 15 s de enfriamiento interno (25 s hasta el 70685)", () => {
+  it("Toque de la tumba: 20 % (guerrero, paladin, picaro) o 30 % (lanzadores), 4 % de la salud maxima (5 % hasta el 71309: hotfix del 8/12), 15 s de enfriamiento interno (25 s hasta el 70685)", () => {
     const [melee, casters] = [spells(5, "Toque de la tumba").find((s) => s.classMask === 11)!, spells(5, "Toque de la tumba").find((s) => s.classMask === 400)!];
     expect(melee).toMatchObject({ procChance: 20, procCooldownMs: 15000 });
     expect(casters).toMatchObject({ procChance: 30, procCooldownMs: 15000 });
-    expect(melee.effects[0]).toMatchObject({ kind: "proc-drain-health-pct", value: 5 });
+    expect(melee.effects[0]).toMatchObject({ kind: "proc-drain-health-pct", value: 4 });
   });
 
   it("Leyline remite a 'En armonía': +50 % de regeneracion de salud y de mana (el texto dice que cerca de una línea Ley se duplica), sin duplicados", () => {
@@ -1485,7 +1485,7 @@ describe("estadisticas por clase y nivel del cliente (PlayerExpectedStat y ChrCl
 });
 
 
-describe("condicionales de la plantilla, requisitos de objeto equipado y mano de las armas (cliente 1.60.1.71309)", () => {
+describe("condicionales de la plantilla, requisitos de objeto equipado y mano de las armas (cliente 1.60.1.71346)", () => {
   const raw = openRawTables(join(root, "data", "raw", `${BUILD}-hotfix`));
   const abilitiesOf = (classId: number) => buildAbilities(raw, live.spells, classId, BUILD, "esES", live.classes.find((c) => c.classId === classId))!;
   const COND = /\uE000([sa]\d+(?:\|[sa]\d+)*)\uE001([^\uE001]*)\uE001([^\uE002]*)\uE002/;
