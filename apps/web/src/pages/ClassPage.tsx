@@ -63,6 +63,8 @@ type Entry = Manifest["classes"][number];
 const GEAR_STORAGE_PREFIX = "wfuc.gear.";
 const GEAR_SLOTS = 19;
 const LEGACY_ACCENT = "#c9a7ff";
+/** Cuanto tiene que quedarse el cursor sobre un talento para que el panel de detalle cambie a el. */
+const HOVER_DELAY_MS = 120;
 
 /** Último equipo de esta clase guardado en el navegador (`{ g, gl }`); vacío si no hay o el almacenamiento está bloqueado. */
 function readStoredGear(token: string): { g: string | null; gl: string | null } {
@@ -510,14 +512,33 @@ function Workspace({
   /** Lo mismo, dentro del panel de detalle (en el movil el panel va fijo abajo y lleva los botones). */
   sheetFooter: ReactNode;
 }) {
-  // `hover`: talento bajo el cursor o el foco (vista previa); `picked`: el ultimo con el que se interactuo (queda fijo)
-  const [hover, setHover] = useState<Focus | null>(null);
+  // `seen`: ultimo talento bajo el cursor o el foco (vista previa); `picked`: el ultimo con el que se interactuo (marcado en el arbol)
+  const [seen, setSeen] = useState<Focus | null>(null);
   const [picked, setPicked] = useState<Focus | null>(null);
   const { add, remove, resetTree } = useBuildActions(idx, setBuild);
   const total = totalPoints(build);
   const max = idx.data.rules.maxPoints;
   const isClass = idx.data.kind === "class";
-  const shown = hover ?? picked;
+  const shown = seen ?? picked;
+  // El panel NO se vacia al salir del talento: hay que poder llevar el cursor hasta el para leerlo y hacer scroll. Por lo
+  // mismo solo cambia si el cursor se detiene en otro: cruzar el arbol camino del panel no lo cambia.
+  const pending = useRef<number>();
+  const preview = useCallback((f: Focus | null) => {
+    window.clearTimeout(pending.current);
+    if (f) pending.current = window.setTimeout(() => setSeen(f), HOVER_DELAY_MS);
+  }, []);
+  const pick = useCallback((f: Focus) => {
+    window.clearTimeout(pending.current);
+    setSeen(f);
+    setPicked(f);
+  }, []);
+  useEffect(() => () => window.clearTimeout(pending.current), []);
+  // Cada talento se empieza a leer desde arriba
+  const rail = useRef<HTMLElement>(null);
+  useEffect(() => {
+    rail.current?.scrollTo({ top: 0 });
+    rail.current?.querySelector(".inspector")?.scrollTo({ top: 0 }); // en el movil el que se desplaza es el propio panel
+  }, [shown?.nodeId]);
   // En pantallas estrechas solo se ve un arbol: arranca el que ya tiene mas puntos
   const [tab, setTab] = useState(() => {
     let best = idx.data.specs[0]?.index ?? 0;
@@ -599,8 +620,8 @@ function Workspace({
               specIndex={s.index}
               selected={picked}
               active={tab === s.index}
-              onHover={setHover}
-              onSelect={setPicked}
+              onHover={preview}
+              onSelect={pick}
               onAdd={add}
               onRemove={remove}
               onResetTree={resetTree}
@@ -628,11 +649,11 @@ function Workspace({
                       aria-disabled="true"
                       aria-label={tr("{name}: datamining, no seleccionable", { name: talentName(t.nodeId, t.name ?? tr("Talento")) })}
                       data-node={t.nodeId}
-                      onMouseEnter={() => setHover({ kind: "inactive", nodeId: t.nodeId })}
-                      onMouseLeave={() => setHover(null)}
-                      onFocus={() => setHover({ kind: "inactive", nodeId: t.nodeId })}
-                      onBlur={() => setHover(null)}
-                      onClick={() => setPicked({ kind: "inactive", nodeId: t.nodeId })}
+                      onMouseEnter={() => preview({ kind: "inactive", nodeId: t.nodeId })}
+                      onMouseLeave={() => preview(null)}
+                      onFocus={() => preview({ kind: "inactive", nodeId: t.nodeId })}
+                      onBlur={() => preview(null)}
+                      onClick={() => pick({ kind: "inactive", nodeId: t.nodeId })}
                     >
                       <Icon id={t.iconFileDataId} name={talentName(t.nodeId, t.name ?? "")} />
                       <span className="rank">0/{t.maxRank}</span>
@@ -649,7 +670,7 @@ function Workspace({
         <div className="step-nav-main">{footer}</div>
       </section>
 
-      <aside className="workspace-rail" aria-label={tr("Detalle del talento")}>
+      <aside ref={rail} className="workspace-rail" aria-label={tr("Detalle del talento")}>
         <TalentInspector idx={idx} build={build} shown={shown} onAdd={add} onRemove={remove} footer={<div className="sheet-nav">{sheetFooter}</div>} />
         <BuildCard idx={idx} build={build} share={share} />
       </aside>
