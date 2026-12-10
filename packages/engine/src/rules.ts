@@ -75,24 +75,28 @@ export interface Check {
   detail?: { missingPoints?: number; prerequisiteNodeId?: number; dependentNodeId?: number };
 }
 
-/** Puntos que un talento tiene gastados en su grupo contador (para mostrar "X/N" en la interfaz). */
+/**
+ * Puntos que un talento tiene gastados para su requisito (para las reglas y el "X/N" de la interfaz): los de su grupo
+ * contador del cliente (filas superiores en las clases, todo el arbol en Legacy) en talentos con un requisito MENOR que
+ * el suyo, o sea, los que se pudieron gastar antes de abrirlo. El grupo del cliente incluye a veces al propio talento o a
+ * otros de su misma altura (ultima fila de las clases, ventajas de Legacy): contarlos dejaba quitar un punto de arriba
+ * despues de coger el de abajo. Si el dato no trae grupo, se usa la regla de "filas superiores".
+ */
 export function gateProgress(idx: ClassIndex, build: Build, talent: Talent, specIndex: number): { have: number; need: number } {
   const need = talent.requiredPoints;
   const have = talent.gate
-    ? talent.gate.fromNodeIds.reduce((n, id) => n + rankOf(build, id), 0)
+    ? talent.gate.fromNodeIds.reduce((n, id) => {
+        const from = idx.byNode.get(id)?.talent;
+        return from && from.requiredPoints < need ? n + rankOf(build, id) : n;
+      }, 0)
     : pointsAbove(idx, build, specIndex, talent.row);
   return { have, need };
 }
 
 /** Comprueba las reglas que dependen de otros nodos (no incluye limite de puntos ni rango maximo). */
 function nodeRulesOk(idx: ClassIndex, build: Build, { talent, specIndex }: IndexedTalent): Check {
-  const need = talent.requiredPoints;
-  if (need > 0) {
-    // Requisito exacto del cliente: puntos gastados entre los nodos del grupo contador (filas superiores en
-    // las clases, todo el arbol en Legacy). Si el dato no lo trae, se usa la regla de "filas superiores".
-    const have = talent.gate
-      ? talent.gate.fromNodeIds.reduce((n, id) => n + rankOf(build, id), 0)
-      : pointsAbove(idx, build, specIndex, talent.row);
+  if (talent.requiredPoints > 0) {
+    const { have, need } = gateProgress(idx, build, talent, specIndex);
     if (have < need) return { ok: false, reason: "row-locked", detail: { missingPoints: need - have } };
   }
   for (const p of talent.prerequisites) {

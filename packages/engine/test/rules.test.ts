@@ -150,6 +150,53 @@ describe("reglas de talentos (Mago, datos reales del cliente)", () => {
   });
 });
 
+describe("requisitos de puntos al quitar (las 9 clases y Legacy)", () => {
+  const trees = [
+    ...["warrior", "paladin", "hunter", "rogue", "priest", "shaman", "mage", "warlock", "druid"].map((f) => [f, load(f)] as const),
+    ["legacy", indexClass(ClassTalents.parse(JSON.parse(readFileSync(join(dataDir, "../legacy.json"), "utf8"))))] as const,
+  ];
+
+  /** Gasta justo `n` puntos en talentos de la especializacion con requisito menor que `n`. */
+  function spendBelow(idx: ClassIndex, specIndex: number, n: number): Build {
+    let b: Build = {};
+    while (totalPoints(b) < n) {
+      const next = idx.ordered.find((i) => i.specIndex === specIndex && i.talent.requiredPoints < n && canAdd(idx, b, i.talent.nodeId).ok);
+      if (!next) throw new Error(`no se llega a ${n} puntos`);
+      b = addPoint(idx, b, next.talent.nodeId);
+    }
+    return b;
+  }
+
+  it.each(trees)("%s: con los puntos justos, el talento de abajo no deja quitar ninguno de arriba", (_name, idx) => {
+    for (const { talent, specIndex } of idx.ordered.filter((i) => i.talent.requiredPoints > 0)) {
+      let base = spendBelow(idx, specIndex, talent.requiredPoints);
+      // si tiene prerrequisito se coge (puede sumar puntos por encima del minimo: entonces no son "los justos")
+      for (const p of talent.prerequisites) while (canAdd(idx, base, p.nodeId).ok) base = addPoint(idx, base, p.nodeId);
+      const withIt = addPoint(idx, base, talent.nodeId);
+      if (withIt === base) continue; // le falta un prerrequisito de su misma altura: lo cubre el recorrido aleatorio
+      const below = Object.entries(base).reduce((n, [id, r]) => n + (idx.byNode.get(Number(id))!.talent.requiredPoints < talent.requiredPoints ? r : 0), 0);
+      if (below > talent.requiredPoints) continue;
+      for (const id of Object.keys(base).map(Number)) {
+        if (idx.byNode.get(id)!.talent.requiredPoints >= talent.requiredPoints) continue;
+        expect(canRemove(idx, withIt, id).ok, `${talent.name}: deja quitar ${idx.byNode.get(id)!.talent.name}`).toBe(false);
+      }
+    }
+  });
+
+  it.each(trees)("%s: tras poner y quitar puntos al azar, el build siempre se puede rehacer desde cero", (_name, idx) => {
+    let seed = 12345;
+    const random = (n: number) => (seed = (seed * 48271) % 2147483647) % n;
+    let b: Build = {};
+    for (let step = 0; step < 1500; step++) {
+      const add = random(5) < 3;
+      const options = idx.ordered.filter((i) => (add ? canAdd : canRemove)(idx, b, i.talent.nodeId).ok);
+      if (!options.length) continue;
+      b = (add ? addPoint : removePoint)(idx, b, options[random(options.length)]!.talent.nodeId);
+      if (!add) expect(decodeBuild(idx, encodeBuild(idx, b)), `paso ${step}`).toEqual(b);
+    }
+  });
+});
+
 describe("nodos no activos", () => {
   // 7/12 (71309): el cliente retira los nodos fuera de la rejilla del Cazador (Reflejos de relámpago, Aguijón de serpiente mejorado), así que ninguna clase tiene hoy
   // nodos no activos; la regla se sigue cubriendo con un nodo sintético (copia de un talento del Cazador marcado como fuera de la rejilla)
