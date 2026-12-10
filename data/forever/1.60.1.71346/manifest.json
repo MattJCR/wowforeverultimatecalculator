@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "build": "1.60.1.71346",
   "locale": "esES",
-  "generatedAt": "2026-12-09T11:26:02.738Z",
+  "generatedAt": "2026-12-10T20:43:16.930Z",
   "hotfixesApplied": true,
   "source": "Cliente WoW Forever beta (solo lectura) via wow.tools.local; ver docs/EXTRACTION.md",
   "classes": [
@@ -270,14 +270,14 @@
     {
       "classId": 9,
       "file": "abilities/warlock.json",
-      "sha256": "1ef04698acc53fb4a3cf13d71bc893f962ac0a7e72e04bcaaeb35933bd190935",
+      "sha256": "c3827516c37f456758ed3019c9688b69c53cc78d805f1f2428270abcc3273557",
       "abilityCount": 66,
       "rankCount": 198
     },
     {
       "classId": 11,
       "file": "abilities/druid.json",
-      "sha256": "285b400665d34e614cc3b9ab1255c92c5472f32d939dcbe3d615842260d08c7b",
+      "sha256": "277aa19019198279bad055637ec628a8d3af28d2866dbe71517ca5905a9bd843",
       "abilityCount": 69,
       "rankCount": 223
     }
@@ -302,8 +302,8 @@
   },
   "itemSources": {
     "file": "sources.json",
-    "sha256": "e6da3a4ec38d3666fd9f8870ddb6211c9f5c1092f99e49734770105181eec9e1",
-    "count": 1511
+    "sha256": "9f3ecdc86ca06949ad8bdcb8982514b56abc1aa4d51bf44d09915ed2424ab09f",
+    "count": 2064
   },
   "buffs": {
     "file": "buffs.json",
@@ -317,9 +317,9 @@
   },
   "items": {
     "file": "items.json",
-    "sha256": "03e5ae2f6b0e35fa72aab7a6c6482411be71a98fd44cd386a15f573f00ef7654",
-    "itemCount": 13148,
-    "unavailableCount": 4905
+    "sha256": "18534d71c9e8610820399d106ccd5e86871ecb6c1347b1c93146ed43fde23d04",
+    "itemCount": 13532,
+    "unavailableCount": 4659
   },
   "equipRules": {
     "file": "equip-rules.json",
@@ -338,12 +338,12 @@
   },
   "icons": {
     "file": "icons.json",
-    "count": 2027,
-    "sha256": "6b325c7772e2dec92357e2325b4b0db6a27ab3141bee8cd15169f87ec8cc460d"
+    "count": 2064,
+    "sha256": "3d06b3e91d91d5969e2bc41853ab834112453b692229cec296314801f651e098"
   },
   "english": {
     "file": "i18n/en.json",
-    "sha256": "a9bc07705dd4e6d470d8a265ce7535b48ca152083fba3ed2af5f0963f1eb1a24"
+    "sha256": "78d27e4bceba715481aa0c3d9f5617ce8d0fb86db0e844d285b28ea2310b7c16"
   },
   "unassigned": {
     "file": "unassigned.json",
@@ -390,7 +390,7 @@
     },
     {
       "table": "Item",
-      "sha256": "216f23e2e6a84c856da0ac932f618d0ef377f27669b5119190d7effb0959ed39"
+      "sha256": "b0fff193de6195677d188a9a91fdac2fe4f33a4e1ab8dd8e03c4a093e9a54fb2"
     },
     {
       "table": "ItemArmorQuality",
@@ -438,11 +438,11 @@
     },
     {
       "table": "ItemSetSpell",
-      "sha256": "0932c14e97d29d92d29f76aa96eddc3b91105b3f068fc09196d67fdc0aad05b6"
+      "sha256": "f9c93f7336e8c330c0cb6f9173f43d56c82b47f161a62ec5923141c11a3d5741"
     },
     {
       "table": "ItemSparse",
-      "sha256": "b045430a837cd59ac2a183283d3dd93d0a1fef8d6562df403c856b5b1726914c"
+      "sha256": "e40a0fb1ff0e625f02815d63e3a47daa9a2ec2f5ca94fcaa87d74128a5c0d19a"
     },
     {
       "table": "ItemXItemEffect",
@@ -470,7 +470,7 @@
     },
     {
       "table": "Spell",
-      "sha256": "5bb12f951ffc02f8bd295567ec99303509f313596fe6f64f044681ae7c7466e8"
+      "sha256": "a8327346acc090e68a2b2de75f21d921726f1baf32a738f6fe14f054109a5fb9"
     },
     {
       "table": "SpellAuraOptions",
@@ -482,15 +482,15 @@
     },
     {
       "table": "SpellCategories",
-      "sha256": "65570b3f8ad8203a89f029696b45c8f84c763f08006bbe6a297362383d460d51"
+      "sha256": "7fef9dbe8111f550fa4cdd128dbce51b9b718c2a6920b2ded1209669760535a3"
     },
     {
       "table": "SpellClassOptions",
-      "sha256": "00201e2a16517b354d85ad3d5112dfa0f6511280cd3c4c4660636dcc5524b8c1"
+      "sha256": "55714a3c097731059073f0ebb61dbe5aa918e8233e3b1e64dd0d7b16f7f82bc8"
     },
     {
       "table": "SpellCooldowns",
-      "sha256": "cf546e9e055b1ba644aa27d0be99880aca79117f4c92a71e748cd1dd97465bf3"
+      "sha256": "b45fa00aefa1a9272c954a56f5b850e31f841cf4576d220d94746aa7f1c3f298"
     },
     {
       "table": "SpellDescriptionVariables",
@@ -498,11 +498,11 @@
     },
     {
       "table": "SpellDuration",
-      "sha256": "39989314b4f65a936a3e3812b2032b96d66487ff129d69601c4e197f9b4226a9"
+      "sha256": "7e3982f5ec8d234ceafabef1ab456ece010146cb8fbd1497b26a7acf1e97edbd"
     },
     {
       "table": "SpellEffect",
-      "sha256": "322775b87a7b55b38c4fcebf558a21029c393d5941e7b2c5649d7ae5872bbc54"
+      "sha256": "7d20aba877f347f8b088d64fc67083afb4296c04e532e8edbb2b4b62f0cd5677"
     },
     {
       "table": "SpellEquippedItems",
@@ -514,19 +514,19 @@
     },
     {
       "table": "SpellLevels",
-      "sha256": "cb716aa0d628b0f8fad05c0d50e9e8b62f84d9c47b349c1e549a1396163e23cc"
+      "sha256": "86d745f7169bef1fb195abdde8d317f330f4154b720323c160cc65f849533f2f"
     },
     {
       "table": "SpellMisc",
-      "sha256": "19d02cf8a3cbb2986b98a9e6b1e803be703e7ef5062e7350d8b1bbfeeca14720"
+      "sha256": "8ec97f4ca1b813dbd5d9e0d678c9e21de12801322e8988dea54df0342a73b30b"
     },
     {
       "table": "SpellName",
-      "sha256": "153f6bec83bdc7226cf963d4b1f9475522e1a5fc389f01a6e9c93d1140a4c1ed"
+      "sha256": "33f01376cf5110aaf102d1959ee71a531a1b267af50001b7f395a1b73ead59df"
     },
     {
       "table": "SpellPower",
-      "sha256": "aff0e58c5844787c698327204b542705b2e4e10b71735befcfb0f676ef40b9c3"
+      "sha256": "822badecabf3eb8b62086c017fa396c3f294eb853160405e87726c1e7ee86931"
     },
     {
       "table": "SpellProcsPerMinute",
@@ -542,7 +542,7 @@
     },
     {
       "table": "SpellTargetRestrictions",
-      "sha256": "f0910228b696dded34c15fc3cadf3c8250756e01e97d71dcc19c19fd0ce9123d"
+      "sha256": "d010e4e9711c50aa9c1e971c9ddb78ef151b9ab6cfeb3680283d371288b33419"
     },
     {
       "table": "SpellXDescriptionVariables",

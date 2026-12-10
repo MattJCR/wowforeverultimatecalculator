@@ -4007,7 +4007,7 @@
           "retired": null,
           "races": null,
           "descriptionComplete": true,
-          "descriptionTemplate": "Convierte {{=(@0+0*1)*(1);m:1454:1|20}} p. de salud en {{=(@0+0*1)*(1);m:1454:1|20}} p. de maná. El espíritu aumenta la cantidad convertida.",
+          "descriptionTemplate": "Convierte {{=@0+0*1;m:1454:1|20}} p. de salud en {{=(@0+0*1)*(1);m:1454:1|20}} p. de maná. El espíritu aumenta la cantidad convertida.",
           "equipped": [],
           "weaponHand": "main"
         },
@@ -4060,7 +4060,7 @@
           "retired": null,
           "races": null,
           "descriptionComplete": true,
-          "descriptionTemplate": "Convierte {{=(@0+0*1)*(1);m:1455:1|65}} p. de salud en {{=(@0+0*1)*(1);m:1455:1|65}} p. de maná. El espíritu aumenta la cantidad convertida.",
+          "descriptionTemplate": "Convierte {{=@0+0*1;m:1455:1|65}} p. de salud en {{=(@0+0*1)*(1);m:1455:1|65}} p. de maná. El espíritu aumenta la cantidad convertida.",
           "equipped": [],
           "weaponHand": "main"
         },
@@ -4113,7 +4113,7 @@
           "retired": null,
           "races": null,
           "descriptionComplete": true,
-          "descriptionTemplate": "Convierte {{=(@0+0*1)*(1);m:1456:1|130}} p. de salud en {{=(@0+0*1)*(1);m:1456:1|130}} p. de maná. El espíritu aumenta la cantidad convertida.",
+          "descriptionTemplate": "Convierte {{=@0+0*1;m:1456:1|130}} p. de salud en {{=(@0+0*1)*(1);m:1456:1|130}} p. de maná. El espíritu aumenta la cantidad convertida.",
           "equipped": [],
           "weaponHand": "main"
         },
@@ -4166,7 +4166,7 @@
           "retired": null,
           "races": null,
           "descriptionComplete": true,
-          "descriptionTemplate": "Convierte {{=(@0+0*1)*(1);m:11687:1|210}} p. de salud en {{=(@0+0*1)*(1);m:11687:1|210}} p. de maná. El espíritu aumenta la cantidad convertida.",
+          "descriptionTemplate": "Convierte {{=@0+0*1;m:11687:1|210}} p. de salud en {{=(@0+0*1)*(1);m:11687:1|210}} p. de maná. El espíritu aumenta la cantidad convertida.",
           "equipped": [],
           "weaponHand": "main"
         },
@@ -4219,7 +4219,7 @@
           "retired": null,
           "races": null,
           "descriptionComplete": true,
-          "descriptionTemplate": "Convierte {{=(@0+0*1)*(1);m:11688:1|300}} p. de salud en {{=(@0+0*1)*(1);m:11688:1|300}} p. de maná. El espíritu aumenta la cantidad convertida.",
+          "descriptionTemplate": "Convierte {{=@0+0*1;m:11688:1|300}} p. de salud en {{=(@0+0*1)*(1);m:11688:1|300}} p. de maná. El espíritu aumenta la cantidad convertida.",
           "equipped": [],
           "weaponHand": "main"
         },
@@ -4272,7 +4272,7 @@
           "retired": null,
           "races": null,
           "descriptionComplete": true,
-          "descriptionTemplate": "Convierte {{=(@0+0*1)*(1);m:11689:1|420}} p. de salud en {{=(@0+0*1)*(1);m:11689:1|420}} p. de maná. El espíritu aumenta la cantidad convertida.",
+          "descriptionTemplate": "Convierte {{=@0+0*1;m:11689:1|420}} p. de salud en {{=(@0+0*1)*(1);m:11689:1|420}} p. de maná. El espíritu aumenta la cantidad convertida.",
           "equipped": [],
           "weaponHand": "main"
         }

@@ -49,7 +49,9 @@ export function parseLuaTable(src) {
         const m = /^([A-Za-z_]\w*)\s*=/.exec(src.slice(i, i + 80));
         if (m) { key = m[1]; i += m[0].length; } else key = n++;
       }
-      obj[key] = value();
+      // En Lua un `nil` es «no hay entrada»: el juego guarda los huecos así cuando escribe la tabla como lista (misiones 1..N).
+      const v = value();
+      if (v !== null) obj[key] = v;
       ws();
       if (src[i] === "," || src[i] === ";") i++;
     }

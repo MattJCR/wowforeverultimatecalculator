@@ -52,4 +52,8 @@ describe("parseLuaTable", () => {
     assert.equal(db.seen.quests[2926].xp, -50);
     assert.deepEqual(db.seen.vendors, {});
   });
+  it("los huecos `nil` de una tabla escrita como lista no son entradas y no mueven las claves", () => {
+    const quests = parseLuaTable(`X = {\n["quests"] = {\nnil, -- [1]\nnil, -- [2]\n{\n["xp"] = 390,\n}, -- [3]\n},\n}`).quests;
+    assert.deepEqual(quests, { 3: { xp: 390 } });
+  });
 });

@@ -38,7 +38,7 @@ describe.skipIf(!ready)("objetos frente a las lecturas del juego (solo contraste
 
   it("cubre los equipables con ItemSparse y deja aparte los que el cliente no trae", () => {
     expect(data.items.length).toBeGreaterThan(11000); // retirados (6/11): el servidor no devuelve unos 1 400 objetos y salen del conjunto
-    expect(data.unavailable.length).toBeGreaterThan(4900); // 70959: baja a 4 997 porque 20 objetos que no tenían datos ya llegan con ellos; 70888: el servidor devolvió 1 716 más (5 213 sin datos; 6 000+ hasta el 70862)
+    expect(data.unavailable.length).toBeGreaterThan(4500); // 71346 (10/12): baja a 4 659 porque el escaneo y el juego trajeron datos de cientos de objetos; 70959: baja a 4 997 porque 20 objetos que no tenían datos ya llegan con ellos; 70888: el servidor devolvió 1 716 más (5 213 sin datos; 6 000+ hasta el 70862)
     expect(data.unavailable.every((u) => !byId.has(u.id))).toBe(true);
   });
 

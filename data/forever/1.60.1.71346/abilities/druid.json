@@ -15305,10 +15305,7 @@
               "periodMs": null,
               "miscValue": 1,
               "viaSpellId": 24905,
-              "levels": {
-                "base": 40,
-                "max": 70
-              },
+              "levels": null,
               "levelPoly": null,
               "classMask": [
                 0,
@@ -15330,10 +15327,7 @@
               "periodMs": null,
               "miscValue": 72,
               "viaSpellId": 24905,
-              "levels": {
-                "base": 40,
-                "max": 70
-              },
+              "levels": null,
               "levelPoly": null,
               "classMask": [
                 0,
