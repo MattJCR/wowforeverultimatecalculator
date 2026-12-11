@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "build": "1.60.1.71346",
   "locale": "esES",
-  "generatedAt": "2026-12-10T20:43:16.930Z",
+  "generatedAt": "2026-12-11T10:22:20.024Z",
   "hotfixesApplied": true,
   "source": "Cliente WoW Forever beta (solo lectura) via wow.tools.local; ver docs/EXTRACTION.md",
   "classes": [
@@ -302,7 +302,7 @@
   },
   "itemSources": {
     "file": "sources.json",
-    "sha256": "9f3ecdc86ca06949ad8bdcb8982514b56abc1aa4d51bf44d09915ed2424ab09f",
+    "sha256": "0dc4f2dc72ec057fb8f2ed12bcc26ec241d7f1625461f32d7ea8b86910b1993f",
     "count": 2064
   },
   "buffs": {
@@ -317,9 +317,9 @@
   },
   "items": {
     "file": "items.json",
-    "sha256": "18534d71c9e8610820399d106ccd5e86871ecb6c1347b1c93146ed43fde23d04",
-    "itemCount": 13532,
-    "unavailableCount": 4659
+    "sha256": "1f1b190d188feabe6afc64244a3e002a1b25330fc99cf104f684c7ae8111ca4f",
+    "itemCount": 13543,
+    "unavailableCount": 4649
   },
   "equipRules": {
     "file": "equip-rules.json",
@@ -338,12 +338,12 @@
   },
   "icons": {
     "file": "icons.json",
-    "count": 2064,
-    "sha256": "3d06b3e91d91d5969e2bc41853ab834112453b692229cec296314801f651e098"
+    "count": 2068,
+    "sha256": "0ca8dd37aa0208cc54be2d5ec18cebd452888431b0a6e8e345109d63a90d2756"
   },
   "english": {
     "file": "i18n/en.json",
-    "sha256": "78d27e4bceba715481aa0c3d9f5617ce8d0fb86db0e844d285b28ea2310b7c16"
+    "sha256": "53291d2d2c814bdc5ba1c8a11168a6ca440e3c1264065f12e66e5b9fb1d78f24"
   },
   "unassigned": {
     "file": "unassigned.json",
@@ -390,7 +390,7 @@
     },
     {
       "table": "Item",
-      "sha256": "b0fff193de6195677d188a9a91fdac2fe4f33a4e1ab8dd8e03c4a093e9a54fb2"
+      "sha256": "ba0b1caf9c4641d44f3b704080c06df8d8da8bc4a681e6fae92203ba9910bf0c"
     },
     {
       "table": "ItemArmorQuality",
@@ -438,11 +438,11 @@
     },
     {
       "table": "ItemSetSpell",
-      "sha256": "f9c93f7336e8c330c0cb6f9173f43d56c82b47f161a62ec5923141c11a3d5741"
+      "sha256": "92ca2f724b807b76d659f15eb8828f3a1d752bbf564d333ccc9c83e671e9d3c1"
     },
     {
       "table": "ItemSparse",
-      "sha256": "e40a0fb1ff0e625f02815d63e3a47daa9a2ec2f5ca94fcaa87d74128a5c0d19a"
+      "sha256": "f7d5bed7d7d0985b6bc06d8c6a8770b4266baa13de08dd865563bd39c6ffe469"
     },
     {
       "table": "ItemXItemEffect",
@@ -470,7 +470,7 @@
     },
     {
       "table": "Spell",
-      "sha256": "a8327346acc090e68a2b2de75f21d921726f1baf32a738f6fe14f054109a5fb9"
+      "sha256": "c3fa0d171ebd9505fb2181a19d338e493849dd69a94942c9dcf7d0d0876dd3da"
     },
     {
       "table": "SpellAuraOptions",
@@ -502,7 +502,7 @@
     },
     {
       "table": "SpellEffect",
-      "sha256": "7d20aba877f347f8b088d64fc67083afb4296c04e532e8edbb2b4b62f0cd5677"
+      "sha256": "60caea8eec3ccbeeb2434c325702a6bb757c705f7542cdc83ab246e133b45fde"
     },
     {
       "table": "SpellEquippedItems",
@@ -514,15 +514,15 @@
     },
     {
       "table": "SpellLevels",
-      "sha256": "86d745f7169bef1fb195abdde8d317f330f4154b720323c160cc65f849533f2f"
+      "sha256": "435d3a53bac62b4a7ec5fe3ba96290cf01321675bf5e90c192c9fe595f2e0258"
     },
     {
       "table": "SpellMisc",
-      "sha256": "8ec97f4ca1b813dbd5d9e0d678c9e21de12801322e8988dea54df0342a73b30b"
+      "sha256": "dc2066703079ea052505c31fd79f4b43e406ad96d27d1bfcb4b1892cc4499036"
     },
     {
       "table": "SpellName",
-      "sha256": "33f01376cf5110aaf102d1959ee71a531a1b267af50001b7f395a1b73ead59df"
+      "sha256": "d7b4f649b676e75347de401a896fa3fc0c51c18f0483f711e20944f621032468"
     },
     {
       "table": "SpellPower",
@@ -542,7 +542,7 @@
     },
     {
       "table": "SpellTargetRestrictions",
-      "sha256": "d010e4e9711c50aa9c1e971c9ddb78ef151b9ab6cfeb3680283d371288b33419"
+      "sha256": "0ea1ed68efc83b437e27a7b3ac30af65c2e93ee2a85651feff314b2c79e5068a"
     },
     {
       "table": "SpellXDescriptionVariables",
