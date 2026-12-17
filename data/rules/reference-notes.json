@@ -1,6 +1,7 @@
 {
-  "_readme": "Diferencias de raciales con la referencia externa que se revisaron a mano y NO son de cifras (la referencia solo explica mejor lo mismo). Clave: «ChrRaces.ID/orden de la racial» -> motivo. Se aplican en el pipeline (racial-contrast.ts); si el cliente o la referencia cambian las cifras, borrar la entrada.",
+  "_readme": "Diferencias de raciales con la referencia externa revisadas a mano: NO son un cambio futuro (la referencia solo explica mejor lo mismo, o va por detrás de un cambio ya confirmado por el cliente y por Blizzard). Clave: «ChrRaces.ID/orden de la racial» -> motivo. Se aplican en el pipeline (racial-contrast.ts); si el cliente o la referencia cambian las cifras, borrar la entrada.",
   "racials": {
-    "7/1": "¡Eureka!: la referencia detalla qué hechizos cuentan (periódicos, canalizados); las cifras son las del cliente (10 % de coste y de daño o sanación, 8 s)"
+    "7/1": "¡Eureka!: la referencia detalla qué hechizos cuentan (periódicos, canalizados); las cifras son las del cliente (10 % de coste y de daño o sanación, 8 s)",
+    "5/3": "Toque de la tumba: la referencia (3/11) aún dice hasta un 5 % de la salud; el hotfix del 8/12 la bajó a un 4 % (notas de Blizzard) y el cliente la trae así"
   }
 }

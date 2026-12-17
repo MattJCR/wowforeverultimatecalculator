@@ -152,9 +152,10 @@ export interface RacialsReport {
 /**
  * Inglés de las raciales: el del cliente manda. El nombre es el del hechizo (como en español); el texto, el de ChrRaceRacialAbility, o el del
  * propio hechizo si el español de la tabla se sustituyó por el del hechizo (RACIAL_TEXT_FROM_SPELL). Solo se acepta si sus cifras son las del
- * texto español; si no, se conserva el inglés que ya hubiera (comunidad) y se avisa.
+ * texto español; si no, se conserva el inglés que ya hubiera (comunidad) y se avisa. El texto de un hechizo con traducción propia
+ * (`ownSpells`, data/i18n/enUS-overrides.json) manda sobre el oficial y queda marcado como propio.
  */
-export function applyOfficialRacials(english: EnglishText, races: Races, oe: OfficialEnglish): RacialsReport {
+export function applyOfficialRacials(english: EnglishText, races: Races, oe: OfficialEnglish, ownSpells: Record<string, string> = {}): RacialsReport {
   const report: RacialsReport = { official: 0, fallback: [] };
   for (const race of races.races) {
     const out = (english.races[race.id] ??= { name: race.token, racials: [] });
@@ -170,6 +171,12 @@ export function applyOfficialRacials(english: EnglishText, races: Races, oe: Off
       // Texto completo de cada hechizo (la variante por clase incluida), solo con las cifras del español
       const spellTexts: Record<string, string> = {};
       for (const s of a.spells) {
+        const mine = ownSpells[s.spellId];
+        if (mine && s.description !== null && sameNumbers(s.description, mine)) {
+          spellTexts[s.spellId] = mine;
+          if (!english.ownTranslation.includes(`spell:${s.spellId}`)) english.ownTranslation = [...english.ownTranslation, `spell:${s.spellId}`].sort();
+          continue;
+        }
         const full = s.description === null ? undefined : renderSpellEnglish(oe, s.spellId)?.text;
         if (full?.complete && full.text.trim() && sameNumbers(s.description!, full.text)) spellTexts[s.spellId] = full.text.trim();
       }

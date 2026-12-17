@@ -9,8 +9,12 @@ import { SpellTables } from "../src/spell-tables.js";
 import { loadRetired } from "../src/server-retired.js";
 import { applyWowsims, buildCombatRatings, buildEnchants, buildRandomSuffixes, type WowsimsDb } from "../src/wowsims.js";
 
+// 17/12 (71427): el hotfix del 14/12 sube de nivel el botín de banda (65 → 68/70/72) y cambia sus cifras; las fuentes de contraste son
+// anteriores. Los objetos que este build cambió (lista en fixtures) quedan fuera del contraste; manda el cliente.
+const RAID_UPDATE_71427 = new Set<number>(JSON.parse(readFileSync(new URL("./fixtures/raid-update-71427.json", import.meta.url), "utf8")) as number[]);
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const BUILD = "1.60.1.71346";
+const BUILD = "1.60.1.71427";
 const WS = join(root, "data", "external", "wowsims");
 const RAW = join(root, "data", "raw", `${BUILD}-hotfix`);
 const ready = existsSync(join(WS, "db.json")) && existsSync(join(WS, "CombatRatings.txt")) && existsSync(join(RAW, "RandPropPoints.csv"));
@@ -116,7 +120,7 @@ describe.skipIf(!ready)("datos de la comunidad (MIT, `community`)", () => {
     // Hotfix del 4/11 (visto en la caché del 5/11 y del 6/11, 70790): 12 armas arrojadizas de nivel bajo (2870xx) ensanchan su rango de daño (p. ej. Cuchillo dentado 15-16 → 10-20, mismo DPS):
     // la copia de la comunidad es anterior y trae el rango estrecho. Manda el cliente; cuando la comunidad se actualice, vaciar esta lista.
     const REBALANCED_IN_70790 = new Set([287059, 287060, 287061, 287062, 287063, 287064, 287066, 287067, 287068, 287069, 287070, 287071]);
-    const common = db.items.filter((w) => !REBALANCED_IN_70658.has(w.id) && !REBALANCED_IN_70790.has(w.id) && client.items.some((i) => i.id === w.id));
+    const common = db.items.filter((w) => !REBALANCED_IN_70658.has(w.id) && !REBALANCED_IN_70790.has(w.id) && !RAID_UPDATE_71427.has(w.id) && client.items.some((i) => i.id === w.id));
     const byId = new Map(client.items.map((i) => [i.id, i]));
     const so = (w: (typeof db.items)[number]) => Object.values(w.scalingOptions ?? {})[0];
 
@@ -125,7 +129,7 @@ describe.skipIf(!ready)("datos de la comunidad (MIT, `community`)", () => {
       expect(common.length).toBeGreaterThan(8100); // retirados (6/11): el servidor no devuelve unos 1 400 objetos y salen del conjunto
       expect(common.filter((w) => byId.get(w.id)!.quality !== w.quality)).toHaveLength(0);
       // 17/11 (70938, tercera lectura): el hotfix baja de 66 a 65 el nivel de objeto de las 4 Cartas de la Luna Negra; esta copia de la comunidad (21/10) aún trae 66
-      expect(common.filter((w) => so(w)?.ilvl !== undefined && so(w)!.ilvl !== byId.get(w.id)!.itemLevel).map((w) => w.id)).toEqual([19287, 19288, 19289, 19290, ...TIER1_ILVL_60]);
+      expect(common.filter((w) => so(w)?.ilvl !== undefined && so(w)!.ilvl !== byId.get(w.id)!.itemLevel).map((w) => w.id)).toEqual([19287, 19288, 19289, 19290, ...TIER1_ILVL_60].filter((id) => !RAID_UPDATE_71427.has(id)));
       // 8/12 (71309): el cliente baja de 61 a 60 el nivel de objeto de las 72 piezas del Tier 1 (conjuntos de nivel 60 de las 9 clases y 4 piezas más, ids 273884-273951 y 276538-276541; sin anuncio en las notas); la copia de la comunidad (21/10) aún trae 61 y manda el cliente
     });
 
@@ -141,7 +145,7 @@ describe.skipIf(!ready)("datos de la comunidad (MIT, `community`)", () => {
       }
       expect(n).toBeGreaterThan(1250); // retirados (6/11): el servidor no devuelve unos 1 400 objetos y salen del conjunto
       // 70888: Ira de la Tormenta (280604) pasa de 3,2 s y 91-137 a 3,6 s y 102-154 (mismo DPS); la copia de la comunidad conserva el arma anterior y manda el cliente
-      expect(bad).toEqual([280604]);
+      expect(bad).toEqual([280604].filter((id) => !RAID_UPDATE_71427.has(id)));
       // Ya no hay estimaciones: la tabla de daño a distancia es del cliente y el daño reducido de las armas de lanzador es 2/3 y 29/39
       expect(client.items.filter((i) => i.weapon?.confidence === "estimated")).toHaveLength(0);
     });
@@ -179,7 +183,7 @@ describe.skipIf(!ready)("datos de la comunidad (MIT, `community`)", () => {
         return mine.classId === 4 && Math.abs((mine.armor ?? 0) - (so(w)?.stats?.["27"] ?? 0)) > 1;
       });
       // 8/12 (71309): la armadura de las 68 piezas con armadura del Tier 1 baja un 1,4 % con su nivel de objeto 61 → 60; la copia de la comunidad conserva la anterior
-      expect(bad.map((w) => w.id)).toEqual(TIER1_ILVL_60.filter((id) => ![273905, 273921, 273925, 273941].includes(id))); // las otras 4 del rango (273905, 273921, 273925, 273941: guantes de 58,05) quedan dentro del ±1 de la copia
+      expect(bad.map((w) => w.id)).toEqual(TIER1_ILVL_60.filter((id) => ![273905, 273921, 273925, 273941].includes(id) && !RAID_UPDATE_71427.has(id))); // las otras 4 del rango (273905, 273921, 273925, 273941: guantes de 58,05) quedan dentro del ±1 de la copia
       // 8/12 (71309): el cliente quita la armadura adicional a 7 piezas verdes (8198, 12610, 12611, 12613, 12614, 15053 y 272411; sin anuncio): el ejemplo pasa a los Guanteletes de mitril pesado
       expect(byId.get(7919)!.bonusArmor).toBe(80);
       expect(byId.get(7919)!.armor).toBeGreaterThan(80);
@@ -193,7 +197,7 @@ describe.skipIf(!ready)("datos de la comunidad (MIT, `community`)", () => {
     for (const w of db.items) {
       const mine = byId.get(w.id);
       const so = Object.values(w.scalingOptions ?? {})[0];
-      if (!mine || !so?.stats) continue;
+      if (!mine || !so?.stats || RAID_UPDATE_71427.has(w.id)) continue;
       const theirs = Object.values(so.stats);
       const ours = mine.stats.filter((s) => s.key && s.key !== "extra-armor").map((s) => s.value);
       n++;

@@ -6,7 +6,7 @@ import { hideUnresolved, sameNumbers } from "../src/english-official.js";
 import { Abilities, ClassTalents, EnglishText, Items, Races, Unassigned } from "../src/model.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const DATA = join(root, "data", "forever", "1.60.1.71346");
+const DATA = join(root, "data", "forever", "1.60.1.71427");
 const ready = existsSync(join(DATA, "i18n", "en.json")) && existsSync(join(DATA, "classes", "mage.json"));
 const TOKENS = ["warrior", "paladin", "hunter", "rogue", "priest", "shaman", "mage", "warlock", "druid"];
 
@@ -114,7 +114,8 @@ describe.skipIf(!ready)("textos en inglés (del juego, contrastados con las cifr
     const missing = items.items.filter((i) => !i.placeholder && !unavailable.has(i.id) && !en.items[i.id]).map((i) => `${i.id} ${i.name}`);
     // 11/11 (70888): la caché enUS (leída con el juego en inglés) ya trae el nombre de todos los objetos visibles; antes quedaban 24 pendientes (lista vaciada)
     // 11/12 (71346): caché enUS leída con el juego en inglés (11/12): ya trae el nombre de todos los objetos visibles (lista de 564 pendientes vaciada)
-    expect(missing).toEqual([]);
+    // 17/12 (71427): 46 objetos nuevos (botín de banda) con nombre solo en español; la caché inglesa sigue siendo la del 11/12 (build 71346). Vaciar al jugar en inglés y repetir la lectura
+    expect(missing).toEqual(["269027 Guja sombría de Sonya","278446 Capa del cónclave glauco","278488 Thaloruun, corona del Rey Salvaje","278495 Pacto del rey","278501 Botas de Endrino","278556 Sandalias del paso sayaad","278608 Arnés de pellejo de demonio","278665 Mordedura de Falla","278670 Filo de obsesión","278671 Paralaje","278678 Drazhuul, el Cosechador de Imperios","278916 Guardarrenes de esplendor oculto","278923 Mandiletes de los mundos torturados","278924 Manoplas de aniquilador de la luna","278937 Botines de marcha fugaz","278940 Diadema de momentos conservados","278941 Garras de melomadera","278943 Brazales de otra parte","278944 Guardarrenes de lo inexorable","278945 El círculo de la incertidumbre","278951 Faja sombralátigo","278957 Kyanon de Buriza-Do","278964 Abrazo de Darlissa","278965 Argucia de amante","278966 Escarpines de encuentros secretos","278967 Falda de devoción eterna","278968 Manto de deseo","278969 Ídolo de atracción primordial","278971 Guantes del yo lejano","278972 Caperuza de pasillos fracturados","278975 Cronómetro invertido","278976 Escarpines del juicio final","278977 Ataduras de celador de la noche","278978 Brazales de vigilia eterna","278979 Determinación de celador","278980 Trofeo de cazador","278981 Sello de Sombrasanto","278985 Marca vil","278988 Lúas de maestro de la legión","279498 Guardapelo de amor prohibido","279499 Sortija de la paradoja","279503 Garfas del Cuervo de Hierro","280205 Capa de majestuosidad salvaje","280208 Brazales del rey destronado","280209 Guantes de divinidad robada","280212 Sortija de ambición decadente"]);
   });
 
   it("los efectos de objetos y los bonus de conjunto tienen nombre y texto en inglés, y los conjuntos su nombre", () => {

@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { classifyGearAuras, collectStatEffects, enchantEffectText, enchantStatLines, gearSpellModifiers, indexClass, isZoneOnlyEffect, type GearEffectSource } from "../src/index.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const D = join(root, "data", "forever", "1.60.1.71346");
+const D = join(root, "data", "forever", "1.60.1.71427");
 const has = existsSync(join(D, "items.json")) && existsSync(join(D, "enchants.json")) && existsSync(join(D, "classes", "mage.json"));
 const json = (f: string) => JSON.parse(readFileSync(join(D, f), "utf8"));
 
@@ -65,7 +65,7 @@ describe.skipIf(!has)("auditoría del equipo: encantamientos frente a la comunid
     expect(extra.get("physical-damage")).toHaveLength(13);
   });
 
-  it("el nombre del cliente no coincide con la cifra de su efecto en 2 encantamientos (3 hasta el 70685: el hotfix corrige «Defensa +6», que ya trae su 6; desde el 71346 el 925 «Defensa +5» ya trae su 5, pero «PS +100» (1503) trae 150 por el hotfix del 8/12 que subió la vida un 50 %): se usa la del efecto", () => {
+  it("el nombre del cliente no coincide con la cifra de su efecto en 1 encantamiento (3 hasta el 70685: el hotfix corrige «Defensa +6», que ya trae su 6; desde el 71346 el 925 «Defensa +5» ya trae su 5; desde el 71427 el 1503 «PS +100» se llama «+150 p. de salud», su cifra real): se usa la del efecto", () => {
     const differs: string[] = [];
     for (const e of unique) {
       const lines = enchantStatLines(e).filter((l) => l.source === "client");
@@ -73,7 +73,7 @@ describe.skipIf(!has)("auditoría del equipo: encantamientos frente a la comunid
       if (lines.length === 0 || nums.length === 0) continue;
       if (!lines.some((l) => nums.includes(l.value))) differs.push(`${e.effectId} «${e.name}» → ${lines.map((l) => `${l.key}=${l.value}`).join(", ")}`);
     }
-    expect(differs).toEqual(["1503 «PS +100» → health=150", "2618 «Agilidad +15» → agility=9"]);
+    expect(differs).toEqual(["2618 «Agilidad +15» → agility=9"]);
   });
 
   it("el encantamiento 7664 («+$1220596M1% de probabilidad de golpe crítico») ya no lleva marcadores y su porcentaje sale de su hechizo", () => {
@@ -104,6 +104,7 @@ describe.skipIf(!has)("auditoría del equipo: bonos de conjunto, efectos de obje
     17: "detección de sigilo",
     19: "estado cosmético («en paz con el mundo»)",
     22: "aura de grupo (armadura extra a los miembros del grupo cercanos)",
+    183: "crítico solo contra objetivos por debajo de un % de salud (Botas de Endrino, 71427): condicional, no se suma",
     23: "mascota: no hay mascota en la calculadora",
     29: "atributo condicionado a una habilidad («cuando Temeridad está activa…»)",
     30: "habilidad de profesión sin clave propia (forzar cerraduras)",

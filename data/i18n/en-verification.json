@@ -1,12 +1,12 @@
 {
-  "build": "1.60.1.71346",
+  "build": "1.60.1.71427",
   "tablesBuild": "1.60.1.71346",
   "ranks": {
     "total": 1740,
-    "templated": 1722,
+    "templated": 1717,
     "named": 1740,
     "filledByOfficial": 189,
-    "own": 9
+    "own": 14
   },
   "nameDifferences": [
     "talento Golpes temerarios (nodo 113636): referencia «Raging Blows», oficial «Reckless Swings»",
@@ -27,9 +27,9 @@
   "ownMismatches": [],
   "talents": {
     "checked": 494,
-    "official": 91,
-    "reference": 1245,
-    "own": 33
+    "official": 106,
+    "reference": 1216,
+    "own": 45
   },
   "unassigned": {
     "entries": 107,
@@ -38,14 +38,61 @@
     "nodesNamed": 58
   },
   "items": {
-    "total": 13543,
+    "total": 13589,
     "filled": 4969,
     "own": 12,
-    "stillMissing": [],
+    "stillMissing": [
+      269027,
+      278446,
+      278488,
+      278495,
+      278501,
+      278556,
+      278608,
+      278665,
+      278670,
+      278671,
+      278678,
+      278916,
+      278923,
+      278924,
+      278937,
+      278940,
+      278941,
+      278943,
+      278944,
+      278945,
+      278951,
+      278957,
+      278964,
+      278965,
+      278966,
+      278967,
+      278968,
+      278969,
+      278971,
+      278972,
+      278975,
+      278976,
+      278977,
+      278978,
+      278979,
+      278980,
+      278981,
+      278985,
+      278988,
+      279498,
+      279499,
+      279503,
+      280205,
+      280208,
+      280209,
+      280212
+    ],
     "qualityMismatch": []
   },
   "effectSpells": {
-    "total": 2094,
-    "filled": 2016
+    "total": 2101,
+    "filled": 2023
   }
 }

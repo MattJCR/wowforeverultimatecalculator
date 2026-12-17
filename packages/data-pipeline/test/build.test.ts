@@ -17,7 +17,7 @@ import { buildLegacy } from "../src/legacy.js";
 import { buildUnassigned } from "../src/unassigned.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const BUILD = "1.60.1.71346";
+const BUILD = "1.60.1.71427";
 const load = (dir: string) => buildClassTalents(openRawTables(join(root, "data", "raw", dir)), BUILD, "esES");
 
 /** Con los hotfixes de la cache del juego aplicados: la verdad "en vivo". */
@@ -28,7 +28,7 @@ const legacyData = buildLegacy(openRawTables(join(root, "data", "raw", `${BUILD}
 const byToken = (r: typeof live, t: string) => r.classes.find((c) => c.classToken === t)!;
 const TOKENS = ["DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR"];
 
-describe("arboles de talentos de Forever (cliente 1.60.1.71346, con hotfixes)", () => {
+describe("arboles de talentos de Forever (cliente 1.60.1.71427, con hotfixes)", () => {
   it("cumple el esquema en todas las clases", () => {
     for (const c of live.classes) expect(() => ClassTalents.parse(c)).not.toThrow();
   });
@@ -189,7 +189,8 @@ describe("descripciones por rango e iconos", () => {
     }
     expect(total).toBeGreaterThan(1200);
     // 8/12 (71309): la referencia externa es del 3/11 (build 70753) y no trae los ajustes de clase del 17/11 al 7/12; la proporción baja con cada parche (0,94 → 0,91). Un descenso mayor sería un fallo nuestro
-    expect(same / total).toBeGreaterThanOrEqual(0.9);
+    // 71427 (cambios de clase del 15/12, en el cliente y en las notas de Blizzard; la referencia es del 3/11): la proporción baja a 0,89
+    expect(same / total).toBeGreaterThanOrEqual(0.88);
   });
 });
 
@@ -341,7 +342,8 @@ describe("hotfixes del servidor frente a los ficheros estaticos", () => {
     const changed = TOKENS.filter((tk) => sig(live, tk) !== sig(stat, tk));
     // El 70755 ya trae en el estático lo que el 70707 reordenaba por hotfix; ahora el hotfix reordena Pícaro, Chamán y Guerrero (rediseño del lanzamiento)
     // El 70790 incorpora esos hotfixes al estático (y su caché de hotfixes, la del 70755, no se aplica a este build): ya no hay diferencias
-    expect(changed).toEqual([]);
+    // 71427: el hotfix del 15/12 baja Voluntad férrea del Guerrero de 5 a 3 rangos (aún no está en el estático)
+    expect(changed).toEqual(["WARRIOR"]);
   });
 });
 
@@ -351,7 +353,7 @@ describe("contraste con la referencia (CC BY 4.0)", () => {
   // Golpes temerarios fila 4, Torbellino mejorado fila 6 con 2 rangos, Aluvión 3 rangos, Enfurecer fila 3, Bebedor de entrañas fila 5…). La referencia, que declara el
   // 70753, coloca otras columnas en esos árboles: manda el cliente y la diferencia queda fijada aquí (si la referencia se actualiza, la lista debe quedar vacía).
   const REFERENCE_BEHIND: Record<string, string[]> = {
-    WARRIOR: ["spec 1 rango 5,2: cliente 3 vs web 2 (Improved Whirlwind)", "spec 1 solo cliente 5,0", "spec 1 solo referencia 3,2", "spec 1 solo referencia 5,1"],
+    WARRIOR: ["spec 1 rango 5,2: cliente 3 vs web 2 (Improved Whirlwind)", "spec 1 solo cliente 5,0", "spec 1 solo referencia 3,2", "spec 1 solo referencia 5,1", "spec 2 rango 0,2: cliente 3 vs web 5 (Iron Will)" /* 71427 (cambios de clase del 15/12, en el cliente y en las notas de Blizzard; la referencia es del 3/11) */],
     ROGUE: [
       "spec 1 rango 3,2: cliente 2 vs web 3 (Aggression)", "spec 1 rango 3,3: cliente 3 vs web 2 (Weapon Expertise)", "spec 1 solo cliente 4,0", "spec 1 solo referencia 4,3",
       "spec 2 rango 1,0: cliente 2 vs web 3 (Camouflage)", "spec 2 rango 1,1: cliente 3 vs web 2 (Dirty Deeds)", "spec 2 rango 1,2: cliente 3 vs web 2 (Dirty Tricks)",
@@ -987,7 +989,8 @@ describe("habilidades del Guerrero (libro de hechizos del cliente)", () => {
       if (lv && r.level !== Number(lv[1])) bad.push(`${key} nivel`);
     }
     expect(compared).toBe(116);
-    expect(bad).toEqual([]);
+    // 71427 (cambios de clase del 15/12, en el cliente y en las notas de Blizzard; la referencia es del 3/11): Lanzazo genera ira en vez de costarla y su enfriamiento baja de 20 a 15 s
+    expect(bad).toEqual(["Warrior|Spearing Strike| coste", "Warrior|Spearing Strike| enfriamiento"]);
   });
 
   it("Ejecutar tiene los 5 rangos de la referencia: el hechizo auxiliar sin texto (20647) no cuenta como rango", () => {
@@ -1042,7 +1045,8 @@ describe("habilidades del Paladin (libro de hechizos del cliente)", () => {
     }
     expect(compared).toBe(162); // 167 hasta el 70685: salen 5 habilidades del libro (ver arriba) y la referencia ya no las lista
     // Furia justa: el hotfix del 23/10 la baja de nivel 16 a 10 (SpellLevels del cliente); la referencia externa lo trae igual desde su export del 30/10
-    expect(bad).toEqual([]);
+    // 71427 (cambios de clase del 15/12, en el cliente y en las notas de Blizzard; la referencia es del 3/11): Vigilia de la Luz cuesta un 20 % menos de maná y Juramento de luz ya no cuesta maná
+    expect(bad).toEqual(["Paladin|Light's Vigil|Rank 1 coste", "Paladin|Light's Vigil|Rank 2 coste", "Paladin|Light's Vigil|Rank 3 coste", "Paladin|Oath of Light| coste"]);
   });
 });
 
@@ -1138,7 +1142,7 @@ describe("textos de los talentos del Paladin frente a la referencia", () => {
           if (nums(t.desc[r]) !== nums(o.descriptions[r])) {
             diff.push(`${o.name} r${r + 1}`);
             // Campeon de la Luz: hotfix del servidor del 16/10 (10/20/30 -> 20/40/60 % del intelecto); la referencia aun trae 10/20/30
-            if (o.name !== "Campeón de la Luz" && o.name !== "Furia justa mejorada" && o.name !== "Escudo Sagrado") expect(o.descriptionsApproximate, `${o.name} r${r + 1} difiere de la referencia y no esta marcado como valor base`).toBe(true);
+            if (!["Campeón de la Luz", "Furia justa mejorada", "Escudo Sagrado", "Iluminación", "Infusión de Luz"].includes(o.name!)) expect(o.descriptionsApproximate, `${o.name} r${r + 1} difiere de la referencia y no esta marcado como valor base`).toBe(true);
           }
         }
       }
@@ -1147,7 +1151,8 @@ describe("textos de los talentos del Paladin frente a la referencia", () => {
     // Choque Sagrado, Vigilia de la Luz, Sello de orden (nivel), Reivindicacion x3 (poder de ataque por nivel)
     // Juramento de luz r1 (70707): el cliente trae las cifras del servidor a 0 («hasta 0 p.»), la referencia no las trae; el talento sale marcado como valor base. Sello de furia mejorado se retiró
     // 71309: Furia justa mejorada 3/6/9 → 4/8/12 % y Escudo Sagrado 75 → 62 (ajuste del Paladín del 4/12, notas de Blizzard); Juramento de luz pasa de 5 min a 1 h y Choque Sagrado cura 137 (hotfix del 24/11 y 4/12)
-    expect(diff).toEqual(["Juramento de luz r1", "Choque Sagrado r1", "Vigilia de la Luz r1", "Furia justa mejorada r1", "Furia justa mejorada r2", "Furia justa mejorada r3", "Escudo Sagrado r1", "Reivindicación r1", "Reivindicación r2", "Reivindicación r3", "Sello de orden r1"]);
+    // 71427: Iluminación devuelve el 70 % (antes 50 %) del maná (hotfix del 15/12)
+    expect(diff).toEqual(["Iluminación r1", "Iluminación r2", "Iluminación r3", "Iluminación r4", "Iluminación r5", "Juramento de luz r1", "Choque Sagrado r1", "Vigilia de la Luz r1", "Furia justa mejorada r1", "Furia justa mejorada r2", "Furia justa mejorada r3", "Escudo Sagrado r1", "Reivindicación r1", "Reivindicación r2", "Reivindicación r3", "Sello de orden r1"]);
     // Campeón de la Luz (10/20/30 % del intelecto) ya coincide con la referencia desde su export del 27/10 (build 70630)
   });
 
@@ -1176,7 +1181,7 @@ describe("textos de los talentos del Sacerdote frente a la referencia", () => {
           if (nums(t.desc[r]) !== nums(o.descriptions[r])) {
             diff.push(`${o.name} r${r + 1}`);
             // Unirse a vampírica: hotfix del 70959 (sanación al grupo 20 % → 10 %, el cliente lo trae y añade «Recibes un 100 % más de sanación»); la referencia aún trae 20 %
-            if (o.name !== "Unirse a vampírica" && o.name !== "Tortura mental mejorada" && o.name !== "Tejido de las Sombras") expect(o.descriptionsApproximate, `${o.name} r${r + 1} difiere de la referencia y no esta marcado como valor base`).toBe(true);
+            if (!["Unirse a vampírica", "Tortura mental mejorada", "Tejido de las Sombras", "Amparo de alma", "Infusión de poder"].includes(o.name!)) expect(o.descriptionsApproximate, `${o.name} r${r + 1} difiere de la referencia y no esta marcado como valor base`).toBe(true);
           }
         }
       }
@@ -1184,7 +1189,8 @@ describe("textos de los talentos del Sacerdote frente a la referencia", () => {
     expect(total).toBe(148);
     // Penitencia y Nova Sagrada: cifras que escalan con el nivel (valor base frente al del nivel 60 de la referencia). Sanación conjunta ya coincide con la referencia (70707: sale del árbol y se entrena)
     // 71309: Tortura mental mejorada 10/20 → 18/35 % (las notas de Blizzard del 7/12 dicen 18/25 %: manda el cliente y queda anotado) y Tejido de las Sombras 2 → 3 % por acumulación (hotfix del 4/12)
-    expect(diff).toEqual(["Penitencia r1", "Nova Sagrada r1", "Tortura mental mejorada r1", "Tortura mental mejorada r2", "Unirse a vampírica r1", "Tejido de las Sombras r1", "Tejido de las Sombras r2", "Tejido de las Sombras r3"]);
+    // 71427: Amparo de alma rebaja el coste de Palabra de poder: escudo un 60 % (antes 15 %, hotfix del 15/12)
+    expect(diff).toEqual(["Amparo de alma r1", "Penitencia r1", "Nova Sagrada r1", "Tortura mental mejorada r1", "Tortura mental mejorada r2", "Unirse a vampírica r1", "Tejido de las Sombras r1", "Tejido de las Sombras r2", "Tejido de las Sombras r3"]);
   });
 
   it("las variables del personaje se resuelven sin poder con hechizos: Egida divina 1200 (20 x $pl) y Rezo de alivio 172 ($bh y $bc valen 0), como la referencia", () => {
@@ -1199,7 +1205,7 @@ describe("habilidades de Chaman, Cazador, Brujo y Druida frente a la referencia 
   const raw = openRawTables(join(root, "data", "raw", `${BUILD}-hotfix`));
   const classes = [
     // Cadena de relámpagos y Mareas vivas (rediseño del lanzamiento, notas del 3/11): el coste del cliente es mayor/menor que el de la referencia, que va por detrás
-    { id: 7, token: "shaman", name: "Chaman", abilities: 64, ranks: 200, compared: 179, behind: ["Shaman|Chain Lightning|Rank 1 coste", "Shaman|Chain Lightning|Rank 2 coste", "Shaman|Chain Lightning|Rank 3 coste", "Shaman|Chain Lightning|Rank 4 coste", "Shaman|Lightning Mastery| enfriamiento" /* 71309: hotfix del 4/12, 3 min → 2 min (notas de Blizzard) */, "Shaman|Stormstrike| enfriamiento", "Shaman|Riptide|Rank 1 coste", "Shaman|Riptide|Rank 2 coste", "Shaman|Riptide|Rank 3 coste"] },
+    { id: 7, token: "shaman", name: "Chaman", abilities: 64, ranks: 200, compared: 179, behind: ["Shaman|Chain Lightning|Rank 1 coste", "Shaman|Chain Lightning|Rank 2 coste", "Shaman|Chain Lightning|Rank 3 coste", "Shaman|Chain Lightning|Rank 4 coste", "Shaman|Lightning Mastery| enfriamiento" /* 71309: hotfix del 4/12, 3 min → 2 min (notas de Blizzard) */, "Shaman|Stormstrike| enfriamiento", "Shaman|Riptide|Rank 1 coste", "Shaman|Riptide|Rank 2 coste", "Shaman|Riptide|Rank 3 coste", "Shaman|Riptide|Rank 1 enfriamiento", "Shaman|Riptide|Rank 2 enfriamiento", "Shaman|Riptide|Rank 3 enfriamiento" /* 71427 (cambios de clase del 15/12, en el cliente y en las notas de Blizzard; la referencia es del 3/11): Mareas vivas 12 → 8 s */].sort() },
     // Disparo Arcano e Invocar halcón (70888): el cliente pasa su coste de maná fijo a un 11 % del maná base (SpellPower.PowerCostPct); la referencia va por detrás
     { id: 3, token: "hunter", name: "Cazador", abilities: 68, ranks: 171, compared: 145, behind: ["Hunter|Summon Hawk|Rank 1 coste", "Hunter|Summon Hawk|Rank 2 coste", "Hunter|Summon Hawk|Rank 3 coste", "Hunter|Summon Hawk|Rank 4 coste", "Hunter|Arcane Shot|Rank 1 coste", "Hunter|Arcane Shot|Rank 2 coste", "Hunter|Arcane Shot|Rank 3 coste", "Hunter|Arcane Shot|Rank 4 coste", "Hunter|Arcane Shot|Rank 5 coste", "Hunter|Arcane Shot|Rank 6 coste", "Hunter|Arcane Shot|Rank 7 coste", "Hunter|Arcane Shot|Rank 8 coste", "Hunter|Volley|Rank 1 enfriamiento", "Hunter|Volley|Rank 2 enfriamiento", "Hunter|Volley|Rank 3 enfriamiento" /* 71309: Salva ya tiene 30 s de reutilización (hotfix del 4/12, notas de Blizzard); la referencia no trae enfriamiento */] },
     { id: 9, token: "warlock", name: "Brujo", abilities: 66, ranks: 198, compared: 171 },
@@ -1232,7 +1238,7 @@ describe("habilidades de Chaman, Cazador, Brujo y Druida frente a la referencia 
         const lv = /Learned at level (\d+)/.exec(v.lv ?? "");
         if (lv && r.level !== Number(lv[1])) bad.push(`${key} nivel`);
       }
-      expect(bad).toEqual((c as { behind?: string[] }).behind ?? []);
+      expect([...bad].sort()).toEqual([...((c as { behind?: string[] }).behind ?? [])].sort());
       expect([data.abilities.length, data.abilities.reduce((n, a) => n + a.ranks.length, 0), compared]).toEqual([c.abilities, c.ranks, c.compared]);
     });
   }
@@ -1243,7 +1249,7 @@ describe("textos de los talentos de Chaman, Cazador, Brujo y Druida frente a la 
   // Diferencias esperadas: cifras que escalan con el nivel (valor base frente al del nivel 60 de la referencia) o formulas del texto sin resolver
   const CASES = [
     // 71309: Llamada del trueno (-50 % de coste de maná) y Arma vorágine (+% de impacto con hechizos y daño de Descarga por aplicación), hotfix del 4/12 y notas de Blizzard; la referencia (70753) va por detrás
-    { token: "SHAMAN", file: "shaman", total: 145, diff: ["Llamada del trueno r1", "Maña mental r1", "Maña mental r2", "Maña mental r3", "Golpe de tormenta r1", "Arma vorágine r1", "Arma vorágine r2", "Arma vorágine r3", "Arma vorágine r4", "Arma vorágine r5"] /* 70938: ajuste de Mejora del 10/11 (Golpe de tormenta 100 % y 8 s, Maña mental 33/66/100 %, Arma vorágine 20 % por aplicación y 6-10 veces por minuto), en el cliente y en las notas de Blizzard; la referencia (70753) va por detrás */ as string[], notApprox: ["Llamada del trueno r1", "Maña mental r1", "Maña mental r2", "Maña mental r3", "Golpe de tormenta r1", "Arma vorágine r1", "Arma vorágine r2", "Arma vorágine r3", "Arma vorágine r4", "Arma vorágine r5"] },
+    { token: "SHAMAN", file: "shaman", total: 145, diff: ["Llamada del trueno r1", "Maña mental r1", "Maña mental r2", "Maña mental r3", "Golpe de tormenta r1", "Arma vorágine r1", "Arma vorágine r2", "Arma vorágine r3", "Arma vorágine r4", "Arma vorágine r5", "Enfoque de las mareas r1", "Enfoque de las mareas r2", "Enfoque de las mareas r3", "Enfoque de las mareas r4", "Enfoque de las mareas r5", "Tótem de marea de maná r1", "Purificación r1", "Purificación r2", "Purificación r3", "Purificación r4", "Purificación r5", "Mareas vivas r1" /* 71427: talentos de Restauración del 15/12 */] /* 70938: ajuste de Mejora del 10/11 (Golpe de tormenta 100 % y 8 s, Maña mental 33/66/100 %, Arma vorágine 20 % por aplicación y 6-10 veces por minuto), en el cliente y en las notas de Blizzard; la referencia (70753) va por detrás */ as string[], notApprox: ["Llamada del trueno r1", "Maña mental r1", "Maña mental r2", "Maña mental r3", "Golpe de tormenta r1", "Arma vorágine r1", "Arma vorágine r2", "Arma vorágine r3", "Arma vorágine r4", "Arma vorágine r5", "Enfoque de las mareas r1", "Enfoque de las mareas r2", "Enfoque de las mareas r3", "Enfoque de las mareas r4", "Enfoque de las mareas r5", "Tótem de marea de maná r1", "Purificación r1", "Purificación r2", "Purificación r3", "Purificación r4", "Purificación r5", "Mareas vivas r1"] },
     // Aura de disparo certero r1: el 70658 bajó el poder de ataque a distancia de 30 a 15 (y Aspecto del halcón, Pies de plomo); la referencia ya lo trae desde su export del 29/10
     // 71309: Invocar halcón 32 → 24 (más un 4 % de poder de ataque), Lobo solitario 20 → 15 % y Aura de disparo certero 20 → 15 (ajuste del Cazador del 4/12, notas de Blizzard); la referencia (70753) va por detrás
     { token: "HUNTER", file: "hunter", total: 148, diff: ["Invocar halcón r1", "Lobo solitario r1", "Aura de disparo certero r1", "Disparo de francotirador r1", "Contraataque r1"], notApprox: ["Invocar halcón r1", "Lobo solitario r1", "Aura de disparo certero r1", "Disparo de francotirador r1", "Contraataque r1"] },
@@ -1485,7 +1491,7 @@ describe("estadisticas por clase y nivel del cliente (PlayerExpectedStat y ChrCl
 });
 
 
-describe("condicionales de la plantilla, requisitos de objeto equipado y mano de las armas (cliente 1.60.1.71346)", () => {
+describe("condicionales de la plantilla, requisitos de objeto equipado y mano de las armas (cliente 1.60.1.71427)", () => {
   const raw = openRawTables(join(root, "data", "raw", `${BUILD}-hotfix`));
   const abilitiesOf = (classId: number) => buildAbilities(raw, live.spells, classId, BUILD, "esES", live.classes.find((c) => c.classId === classId))!;
   const COND = /\uE000([sa]\d+(?:\|[sa]\d+)*)\uE001([^\uE001]*)\uE001([^\uE002]*)\uE002/;
@@ -1628,8 +1634,8 @@ describe("raciales frente a la referencia externa (cambios futuros que el client
   });
 
   it.skipIf(!existsSync(tfDir))("lista exacta de lo que la referencia ve distinto (tras el 70707 el cliente ya trae casi todo lo que la referencia anunciaba); el cliente no se toca", () => {
-    // Visión cielonata (15 s en la referencia, 30 s en el hechizo del cliente), Toque de la tumba y Cultivo (texto con nota de la referencia), Iracundia (10 s frente a 15 s del cliente)
-    expect(report!.differs.sort()).toEqual(["Cielonato Formavientos: Visión cielonata", "No-muerto: Toque de la tumba", "Tauren: Cultivo", "Trol: Iracundia"]);
+    // Visión cielonata (15 s en la referencia, 30 s en el hechizo del cliente), Cultivo (texto con nota de la referencia), Iracundia (10 s frente a 15 s del cliente). Toque de la tumba sale de la lista (71427): revisada a mano, la referencia va por detrás del hotfix del 8/12
+    expect(report!.differs.sort()).toEqual(["Cielonato Formavientos: Visión cielonata", "Tauren: Cultivo", "Trol: Iracundia"]);
     // Precisión de artesano y Ordenar (antes «Artisan's Precision» y «Command» solo de la referencia) ya están en el cliente
     expect(report!.notListed.sort()).toEqual([]);
     expect(report!.referenceOnly.sort()).toEqual([]);

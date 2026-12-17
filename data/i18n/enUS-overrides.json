@@ -1,15 +1,17 @@
 {
   "spells": {
-    "1335843": "+24 Attack Power.",
-    "1335846": "Increases damage and healing done by magical spells and effects by up to 14.",
-    "11426": "Shields you, absorbing 431 damage and increasing your Frost damage by 15% for 1 min. While the shield holds, your Frost damage is increased by an additional 5% and your spellcasts will not be interrupted or delayed from taking damage.",
-    "13031": "Shields you, absorbing 542 damage and increasing your Frost damage by 15% for 1 min. While the shield holds, your Frost damage is increased by an additional 5% and your spellcasts will not be interrupted or delayed from taking damage.",
-    "13032": "Shields you, absorbing 671 damage and increasing your Frost damage by 15% for 1 min. While the shield holds, your Frost damage is increased by an additional 5% and your spellcasts will not be interrupted or delayed from taking damage.",
+    "11426": "Shields you, absorbing 517 damage and increasing your Frost damage by 15% for 1 min. While the shield holds, your Frost damage is increased by an additional 5% and your spellcasts will not be interrupted or delayed from taking damage.",
+    "12294": "A vicious strike that deals 150% weapon damage plus 85 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",
+    "13031": "Shields you, absorbing 650 damage and increasing your Frost damage by 15% for 1 min. While the shield holds, your Frost damage is increased by an additional 5% and your spellcasts will not be interrupted or delayed from taking damage.",
+    "13032": "Shields you, absorbing 738 damage and increasing your Frost damage by 15% for 1 min. While the shield holds, your Frost damage is increased by an additional 5% and your spellcasts will not be interrupted or delayed from taking damage.",
     "13033": "Shields you, absorbing 811 damage and increasing your Frost damage by 15% for 1 min. While the shield holds, your Frost damage is increased by an additional 5% and your spellcasts will not be interrupted or delayed from taking damage.",
     "13813": "Place a Fire trap that explodes when an enemy approaches, causing 115 Fire damage and 150 additional Fire damage over 20 sec to all within 10 yards. Trap will exist for 1 min. Only one Fire trap can be active at a time.",
     "14316": "Place a Fire trap that explodes when an enemy approaches, causing 163 Fire damage and 240 additional Fire damage over 20 sec to all within 10 yards. Trap will exist for 1 min. Only one Fire trap can be active at a time.",
     "14317": "Place a Fire trap that explodes when an enemy approaches, causing 229 Fire damage and 330 additional Fire damage over 20 sec to all within 10 yards. Trap will exist for 1 min. Only one Fire trap can be active at a time.",
     "15286": "Afflicts your target with Shadow energy that causes all party members to be healed for 10% of any Shadow spell damage you deal for 30 sec. You receive 100% more healing from this effect.",
+    "21551": "A vicious strike that deals 150% weapon damage plus 110 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",
+    "21552": "A vicious strike that deals 150% weapon damage plus 135 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",
+    "21553": "A vicious strike that deals 150% weapon damage plus 160 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",
     "23686": "Chance to strike your melee target with lightning for 250 Nature damage. Damage to aquatic enemies is 2 times greater.",
     "23688": "3% chance on successful spellcast to increase your Spirit by 150 for 15 sec.",
     "23863": "3% chance on melee attack to restore 18 Energy.",
@@ -25,12 +27,17 @@
     "1230172": "Increases Strength by 34.",
     "1230587": "Restores 29 mana every 5 sec.",
     "1230653": "Increases armor by 308, all attributes by 13 and all resistances by 22.",
+    "1260189": "Your spells and attacks have a 20% chance to drain Health from the target, dealing damage of up to 4% and restoring 5% of your maximum Health.",
+    "1260201": "Your spells and attacks have a 30% chance to drain Health from the target, dealing damage of up to 4% and restoring 5% of your maximum Health.",
     "1300180": "You enter Stealth to sneak around, but your movement speed is reduced by 50%. Can only be used out of combat. Lasts 20 sec.",
     "1301006": "Increases the range of your Rebirth spell by 15 yards and reduces its Mana cost by 50%.",
     "1301488": "Reduces the cooldown of Arcane Power by 60 sec, causes Combustion to last until you have scored 4 critical strikes and increases your chance to trigger Fingers of Frost by 5%.",
+    "1310222": "A brutal attack that generates 15 Rage and deals 75% weapon damage. Deals an additional 75% weapon damage against Giants, Dragonkin, mounted targets and targets with an active Physical damage absorption effect. Mounted targets are dismounted.",
     "1330855": "Has a 15% chance to smite your target for 112 Holy damage when you cast a harmful spell or make an attack. Damage is tripled against Undead.",
     "1330858": "Has a chance when you hit with a melee attack to lash the target for 140 Shadow damage.",
     "1330916": "Reduces the enemy target's attack power by 60 for 30 sec.",
+    "1335843": "+24 Attack Power.",
+    "1335846": "Increases damage and healing done by magical spells and effects by up to 14.",
     "9000001": "All your hard work spent mining has made you exceptionally tough, increasing your total health by 5%.",
     "9000002": "Increases the damage you deal to Beasts and Dragonkin by 5%.",
     "9000003": "Increases your resistance to all schools of magic."
@@ -47,6 +54,13 @@
     ],
     "104718": [
       "Gives you a 10% chance to enter a Clearcasting state after casting any Nature, Fire or Frost damage spell. Clearcasting reduces the mana cost of your next damage spell by 100%."
+    ],
+    "104725": [
+      "Increases the effectiveness of your healing spells by 2% and reduces the casting time of your Healing Wave and Chain Heal by 0.1 sec.",
+      "Increases the effectiveness of your healing spells by 4% and reduces the casting time of your Healing Wave and Chain Heal by 0.2 sec.",
+      "Increases the effectiveness of your healing spells by 6% and reduces the casting time of your Healing Wave and Chain Heal by 0.3 sec.",
+      "Increases the effectiveness of your healing spells by 8% and reduces the casting time of your Healing Wave and Chain Heal by 0.4 sec.",
+      "Increases the effectiveness of your healing spells by 10% and reduces the casting time of your Healing Wave and Chain Heal by 0.5 sec."
     ],
     "104741": [
       "Increases your chance to hit with spells by 1%. When you deal damage with a melee attack, you have a chance (based on weapon speed: on average 6 times per minute) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% and to increase its damage by 3%. Stacks up to 5 times. Lasts 30 sec.",
@@ -102,7 +116,7 @@
       "Gives your Shank ability a 100% chance to add 2 Combo Points to the target and causes your next Finishing Move to cost 10 less Energy."
     ],
     "105762": [
-      "Shields you, absorbing 431 damage and increasing your Frost damage by 15% for 1 min. While the shield holds, your Frost damage is increased by an additional 5% and your spellcasts will not be interrupted or delayed from taking damage."
+      "Shields you, absorbing 517 damage and increasing your Frost damage by 15% for 1 min. While the shield holds, your Frost damage is increased by an additional 5% and your spellcasts will not be interrupted or delayed from taking damage."
     ],
     "105763": [
       "Gives your Ice Lance spells empowered by Frostbolt, Frost Blast and Fingers of Frost a 20% chance to apply Winter's Chill, which increases the damage the target takes from your next Cone of Cold by 20% and gains an additional 7% of your spell damage, stacking up to 5 times.",
@@ -117,6 +131,19 @@
     ],
     "105820": [
       "Afflicts your target with Shadow energy that causes all party members to be healed for 10% of any Shadow spell damage you deal for 30 sec. You receive 100% more healing from this effect."
+    ],
+    "105931": [
+      "Gives you a 30% chance to deal 2% increased Physical damage after being the victim of any damaging attack, and a 100% chance to deal 5% increased Physical damage after being the victim of a critical strike. Lasts 12 sec.",
+      "Gives you a 30% chance to deal 4% increased Physical damage after being the victim of any damaging attack, and a 100% chance to deal 10% increased Physical damage after being the victim of a critical strike. Lasts 12 sec.",
+      "Gives you a 30% chance to deal 6% increased Physical damage after being the victim of any damaging attack, and a 100% chance to deal 15% increased Physical damage after being the victim of a critical strike. Lasts 12 sec.",
+      "Gives you a 30% chance to deal 8% increased Physical damage after being the victim of any damaging attack, and a 100% chance to deal 20% increased Physical damage after being the victim of a critical strike. Lasts 12 sec.",
+      "Gives you a 30% chance to deal 10% increased Physical damage after being the victim of any damaging attack, and a 100% chance to deal 25% increased Physical damage after being the victim of a critical strike. Lasts 12 sec."
+    ],
+    "105941": [
+      "A vicious strike that deals 150% weapon damage plus 85 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec."
+    ],
+    "105949": [
+      "A brutal attack that generates 15 Rage and deals 75% weapon damage. Deals an additional 75% weapon damage against Giants, Dragonkin, mounted targets and targets with an active Physical damage absorption effect. Mounted targets are dismounted."
     ]
   },
   "talentNames": {},

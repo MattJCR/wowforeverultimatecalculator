@@ -1,7 +1,7 @@
 import { describeEffect, raceBonuses } from "@wfuc/engine";
 import type { Race, RacialAbility } from "@wfuc/schema";
 import { useState, type ElementType, type ReactNode } from "react";
-import { fmtNum, isEnglish, racialEn, tr, trn } from "../i18n";
+import { fmtNum, isEnglish, isOwnTranslation, racialEn, tr, trn } from "../i18n";
 import { FloatingCard, originNote } from "./Detail";
 import { Icon } from "./Icon";
 import { anchorOf, type Anchor } from "./TreePanel";
@@ -20,10 +20,13 @@ export function formatMs(ms: number): string {
  * Nombre y texto completo de una racial en el idioma elegido: el del hechizo de la clase (el resumen de la tabla del cliente solo se usa
  * si el hechizo no trae texto calculable). En inglés, el del juego; si falta, el español.
  */
-function racialText(a: RacialAbility, raceId: number, classId: number): { name: string; description: string; english: boolean } {
+function racialText(a: RacialAbility, raceId: number, classId: number): { name: string; description: string; english: boolean; own?: boolean } {
   const spell = a.spells.find((s) => (s.classMask === 0 || (s.classMask & classBit(classId)) !== 0) && s.description);
   const en = isEnglish() ? racialEn(raceId, a.order) : null;
-  if (en) return { name: en.name, description: (spell && en.spellTexts?.[spell.spellId]) || en.description, english: true };
+  if (en) {
+    const full = spell ? en.spellTexts?.[spell.spellId] : undefined;
+    return { name: en.name, description: full || en.description, english: true, own: !!full && isOwnTranslation("spell", spell!.spellId) };
+  }
   return { name: a.name, description: (a.textOrigin === "client" && spell?.description) || a.description, english: false };
 }
 
@@ -115,7 +118,7 @@ function RacialCard({ a, classId, raceId }: { a: RacialAbility; classId: number;
         </p>
       )}
       {translated && <p className="tip-warn tip-warn-soft">{tr("Traducción propia: el cliente aún trae este texto en inglés.")}</p>}
-      {txt.english && <p className="tip-warn tip-warn-soft">{tr("Texto en inglés del juego.")}</p>}
+      {txt.english && <p className="tip-warn tip-warn-soft">{txt.own ? tr("Traducción propia al inglés: el texto oficial trae otras cifras que el cliente. Las cifras son las del cliente.") : tr("Texto en inglés del juego.")}</p>}
     </div>
   );
 }

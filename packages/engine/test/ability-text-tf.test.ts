@@ -15,7 +15,7 @@ const nums = (s: string) => [...s.replace(/\n/g, " ").replace(/(\d),(\d{3})/g, "
 const close = (a: number, b: number) => Math.abs(a - b) <= Math.max(1, Math.abs(b) * 0.005);
 
 function load(c: string) {
-  const ab = Abilities.parse(JSON.parse(readFileSync(join(root, `data/forever/1.60.1.71346/abilities/${c}.json`), "utf8")));
+  const ab = Abilities.parse(JSON.parse(readFileSync(join(root, `data/forever/1.60.1.71427/abilities/${c}.json`), "utf8")));
   const tf = JSON.parse(readFileSync(join(root, `data/external/talentsforever/${c}.json`), "utf8")).spell_desc as Record<string, { id?: number; d?: string }>;
   const by = new Map<number, { name: string; rank: (typeof ab.abilities)[number]["ranks"][number] }>();
   for (const a of ab.abilities) for (const r of a.ranks) by.set(r.spellId, { name: a.name, rank: r });
@@ -42,7 +42,8 @@ describe("textos de las habilidades frente a la referencia (nivel 60, sin talent
     // 71309 (8/12): los ajustes de clase del 25/11 al 7/12 (notas de Blizzard) que la referencia, del 3/11 (build 70753), aún no trae: Paladín 121 (Furia justa, Sello de furia, Escudo Sagrado, Choque Sagrado, Juramento de luz), Pícaro 69 (Eviscerar, Ruptura, Garrote, venenos, Hemorragia, Mutilar),
     // Cazador 81 (Tiro Arcano -30 %, Marca del cazador, Invocar halcón, Aura de disparo certero, Salva) y Druida 158 (Lacerar y Forma de lechúcico lunar)
     // 71346 (9/12): el hotfix del 8/12 sube un 25 % la curación de Sanar mascota (7 rangos: Cazador 81 → 74) y de Crear piedra de salud (5) y Cauce de salud (7): Brujo 165 → 153
-    warrior: [116, 109], paladin: [162, 121], rogue: [118, 69], priest: [238, 234], mage: [194, 186], hunter: [145, 74], shaman: [179, 148], warlock: [171, 153], druid: [208, 158],
+    // 71427: hotfix del 11/12 (absorciones de Mago y Sacerdote y Drenar vida del Brujo) y cambios de clase del 15/12 (Mago 186 → 170, Sacerdote 234 → 221, Brujo 153 → 148, Chamán 148 → 141, Guerrero 109 → 105)
+    warrior: [116, 105], paladin: [162, 121], rogue: [118, 69], priest: [238, 221], mage: [194, 170], hunter: [145, 74], shaman: [179, 141], warlock: [171, 148], druid: [208, 158],
   };
   for (const c of CLASSES) {
     it(`${c}: ${EXPECTED[c]![1]} de ${EXPECTED[c]![0]} textos con las mismas cifras`, () => {
@@ -101,7 +102,7 @@ describe("diferencias conocidas con la referencia", () => {
   it("Palabra de poder: escudo, Grito de guerra y las auras de otro hechizo escalan con el nivel como la referencia (antes salía el valor del rango base)", () => {
     const { tf: tfPri, by: byPri } = load("priest");
     const shield = byPri.get(tfPri["Priest|Power Word: Shield|Rank 2"]!.id!)!;
-    expect(textOf(shield.rank)).toContain("92 p. de daño"); // La referencia 92; el rango base del cliente da 86
+    expect(textOf(shield.rank)).toContain("120 p. de daño"); // el rango base del cliente da 112 (86 hasta el 71346: hotfix del 11/12, +30 %); la referencia aún 92
     const { tf: tfWar, by: byWar } = load("warrior");
     expect(textOf(byWar.get(tfWar["Warrior|Battle Shout|Rank 1"]!.id!)!.rank)).toContain("12 p."); // base 9
   });

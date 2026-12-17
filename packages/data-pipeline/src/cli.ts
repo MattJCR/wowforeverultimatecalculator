@@ -29,7 +29,7 @@ import { buildClientStats } from "./client-stats.js";
 import { buildUnassigned } from "./unassigned.js";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const DEFAULT_BUILD = "1.60.1.71346";
+const DEFAULT_BUILD = "1.60.1.71427";
 const DEFAULT_LOCALE = "esES";
 
 function arg(name: string, fallback: string): string {
@@ -287,8 +287,9 @@ function build(): void {
     const enusDir = resolve(arg("enus", join(repoRoot, "data", "external", "enus")));
     const official = loadOfficialEnglish(enusDir, raw, spells);
     if (official) {
-      const o = applyOfficialEnglish(english, official, { classes, legacy, abilities: abilityData, items: itemsData, enchants: enchantsData, buffs: buffsData, unassigned, own: loadEnglishOverrides() });
-      const racials = applyOfficialRacials(english, races, official);
+      const own = loadEnglishOverrides();
+      const o = applyOfficialEnglish(english, official, { classes, legacy, abilities: abilityData, items: itemsData, enchants: enchantsData, buffs: buffsData, unassigned, own });
+      const racials = applyOfficialRacials(english, races, official, own.spells);
       console.log(`   raciales con el inglés del cliente: ${racials.official}/${racials.official + racials.fallback.length}${racials.fallback.length ? `; con el inglés de la comunidad: ${racials.fallback.join(", ")}` : ""}`);
       // Nombre en inglés de cada beneficio (hechizo o objeto): de las tablas oficiales
       for (const e of weaponEnhancementsData?.enhancements ?? []) e.nameEn = official.itemNames.get(e.itemId) ?? e.nameEn;
